@@ -42,7 +42,7 @@ env:
 jobs:
   # ------------------------------------------------------------------ Qualité
   quality:
-    name: "Qualité : fmt, validate, secrets"
+    name: "Qualité : fmt, validate, test, secrets"
     runs-on: ubuntu-latest
     steps:
       - name: Récupérer le dépôt
@@ -63,6 +63,14 @@ jobs:
             echo "::group::validate $d"
             terraform -chdir="$d" init -backend=false -input=false >/dev/null
             terraform -chdir="$d" validate -no-color
+            echo "::endgroup::"
+          done
+
+      - name: terraform test (fournisseur AWS simulé, sans identifiants)
+        run: |
+          for d in modules/network modules/security modules/load-balancer modules/compute modules/database modules/storage environments/dev; do
+            echo "::group::test $d"
+            terraform -chdir="$d" test -no-color
             echo "::endgroup::"
           done
 

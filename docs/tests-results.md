@@ -16,4 +16,5 @@ bloqué par l'accès AWS (voir `docs/QUESTIONS.md` Q1).
 | 9 | Sécurité DB | TCP 5432 depuis Internet ; `PubliclyAccessible` ; SG | Timeout ; `false` ; source = SG App seul | ⏳ | `28-*` à `31-*` |
 | 10 | Backend | objet d'état, versioning, chiffrement | État présent, versionné, chiffré | ⏳ | `32-backend-state.txt` |
 | 11 | Destruction | `terraform destroy` + audit | Ressources supprimées | ⏳ | `40-dev-destroy.txt`, `42-audit-cleanup.txt` |
+| 13 | Tests Terraform hors ligne | `terraform test` (fournisseur simulé) : 6 modules + composition dev | Tous réussis | ✅ 24/24 (adressage du sujet, 1 NAT dev / 2 prod, IMDSv2, EBS et RDS chiffrés, RDS privé + secret géré, chaîne SG ALB→App→DB, pas de SSH, Block Public Access, versioning, HTTPS optionnel, refus des valeurs invalides) | `evidence/09-terraform-test.txt` |
 | 12 | Contrôles qualité | `git ls-files \| grep -E "tfstate\|\.terraform/\|tfvars$"` ; recherche de clés | Vide | ✅ | `evidence/07-git-hygiene.txt` |

@@ -1,0 +1,76 @@
+$ for d in modules/network modules/security modules/load-balancer modules/compute modules/database modules/storage environments/dev; do echo "== $d"; terraform -chdir=$d init -backend=false -input=false -no-color >/dev/null && terraform -chdir=$d test -no-color || exit 1; echo; done
+# 2026-11-30 23:02:59 CET — msi-Thin-15-B13UDX
+== modules/network
+tests/network.tftest.hcl... in progress
+  run "nat_unique_dev"... pass
+  run "nat_par_az_prod"... pass
+  run "refus_une_seule_az"... pass
+tests/network.tftest.hcl... tearing down
+tests/network.tftest.hcl... pass
+
+Success! 3 passed, 0 failed.
+
+== modules/security
+tests/security.tftest.hcl... in progress
+  run "chaine_alb_app_db"... pass
+  run "https_active"... pass
+  run "profil_existant_aws_academy"... pass
+tests/security.tftest.hcl... tearing down
+tests/security.tftest.hcl... pass
+
+Success! 3 passed, 0 failed.
+
+== modules/load-balancer
+tests/load-balancer.tftest.hcl... in progress
+  run "http_seul"... pass
+  run "https_avec_certificat"... pass
+  run "refus_un_seul_sous_reseau"... pass
+tests/load-balancer.tftest.hcl... tearing down
+tests/load-balancer.tftest.hcl... pass
+
+Success! 3 passed, 0 failed.
+
+== modules/compute
+tests/compute.tftest.hcl... in progress
+  run "launch_template_securise"... pass
+  run "asg_multi_az"... pass
+  run "refus_min_superieur_max"... pass
+  run "refus_type_instance_couteux"... pass
+tests/compute.tftest.hcl... tearing down
+tests/compute.tftest.hcl... pass
+
+Success! 4 passed, 0 failed.
+
+== modules/database
+tests/database.tftest.hcl... in progress
+  run "rds_prive_chiffre"... pass
+  run "prod"... pass
+  run "refus_utilisateur_reserve"... pass
+tests/database.tftest.hcl... tearing down
+tests/database.tftest.hcl... pass
+
+Success! 3 passed, 0 failed.
+
+== modules/storage
+tests/storage.tftest.hcl... in progress
+  run "bucket_securise"... pass
+  run "refus_transition_trop_courte"... pass
+tests/storage.tftest.hcl... tearing down
+tests/storage.tftest.hcl... pass
+
+Success! 2 passed, 0 failed.
+
+== environments/dev
+tests/platform.tftest.hcl... in progress
+  run "composition_dev"... pass
+  run "variante_prod"... pass
+  run "refus_min_size_1"... pass
+  run "refus_max_inferieur_min"... pass
+  run "refus_environnement_inconnu"... pass
+  run "refus_cidr_invalide"... pass
+tests/platform.tftest.hcl... tearing down
+tests/platform.tftest.hcl... pass
+
+Success! 6 passed, 0 failed.
+
+# exit code: 0

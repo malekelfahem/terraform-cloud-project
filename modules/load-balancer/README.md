@@ -49,6 +49,10 @@ module "load_balancer" {
 | `target_group_arn` | ARN du Target Group (attaché à l'Auto Scaling Group). |
 | `target_group_arn_suffix` | Suffixe ARN du Target Group (métriques CloudWatch). |
 
+## Tests
+
+`terraform test` (fournisseur AWS simulé, sans identifiants) : voir `tests/`.
+
 ## Exigences
 
 | Nom | Version |

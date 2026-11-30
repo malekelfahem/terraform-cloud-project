@@ -198,6 +198,8 @@ Fichier : [.github/workflows/terraform.yml](.github/workflows/terraform.yml).
 | Push sur `main` | `quality` → `plan` des trois environnements |
 | **Manuel** (`workflow_dispatch` : environnement + `plan`/`apply`) | `quality` → `plan` (environnement choisi) → `apply` du plan exact dans le GitHub Environment |
 
+Le job qualité exécute aussi les 24 tests `terraform test` (fournisseur simulé).
+
 Étapes : checkout → setup-terraform → authentification AWS (OIDC ou secrets temporaires) →
 `terraform fmt -check -recursive` → `init -input=false` → `validate` → `plan -input=false -out=tfplan`
 → `show -no-color tfplan > plan.txt` → publication. Contrôle supplémentaire : aucun `tfstate`,
@@ -218,6 +220,7 @@ Configuration du dépôt : `scripts/set-github-aws-secrets.sh` (variables `TF_ST
 
 | Test | Procédure | Preuve |
 |---|---|---|
+| Tests unitaires hors ligne | `terraform -chdir=modules/<m> test` et `terraform -chdir=environments/dev test` (fournisseur AWS simulé, 24 tests) | `09-*` |
 | Format | `terraform fmt -check -recursive` | `docs/evidence/05-*`, `15-*` |
 | Validation | `terraform validate` | `03-*`, `05-*` |
 | Plan | `terraform plan` (dev, test, prod) | `16-*`, `33-*` |

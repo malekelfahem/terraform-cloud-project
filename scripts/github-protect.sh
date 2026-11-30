@@ -13,7 +13,7 @@ echo "{\"reviewers\":[{\"type\":\"User\",\"id\":$ME}],\"prevent_self_review\":fa
 
 cat <<'JSON' | gh api -X PUT "repos/$REPO/branches/main/protection" --input - -q '"main protégée : " + .url'
 {
-  "required_status_checks": { "strict": true, "contexts": ["Qualité : fmt, validate, secrets", "Plan (dev)", "Plan (test)", "Plan (prod)"] },
+  "required_status_checks": { "strict": true, "contexts": ["Qualité : fmt, validate, test, secrets", "Plan (dev)", "Plan (test)", "Plan (prod)"] },
   "enforce_admins": false,
   "required_pull_request_reviews": { "required_approving_review_count": 0 },
   "restrictions": null,

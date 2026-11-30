@@ -42,6 +42,10 @@ module "storage" {
 | `bucket_arn` | ARN du bucket S3 (utilisé pour la policy IAM des instances). |
 | `alb_log_prefix` | Préfixe des access logs de l'ALB dans le bucket. |
 
+## Tests
+
+`terraform test` (fournisseur AWS simulé, sans identifiants) : voir `tests/`.
+
 ## Exigences
 
 | Nom | Version |
