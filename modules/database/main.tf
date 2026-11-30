@@ -21,9 +21,12 @@ resource "aws_db_parameter_group" "this" {
   family      = "postgres${local.engine_major}"
   description = "Parametres PostgreSQL ${var.name_prefix}"
 
+  # Paramètre enregistré par RDS en « pending-reboot » : déclaré tel quel pour éviter une dérive
+  # permanente dans le plan (la valeur est active dès la création de l'instance).
   parameter {
-    name  = "rds.force_ssl"
-    value = "1"
+    name         = "rds.force_ssl"
+    value        = "1"
+    apply_method = "pending-reboot"
   }
 
   parameter {
