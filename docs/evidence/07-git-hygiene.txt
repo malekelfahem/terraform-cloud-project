@@ -1,0 +1,50 @@
+$ echo "1) git ls-files | grep -E \"tfstate|\.terraform/|tfvars\$\" (attendu : vide)"; git ls-files | grep -E "tfstate|\.terraform/|tfvars$" || echo "   -> vide"; echo; echo "2) Clés d accès AWS (AKIA/ASIA + 16 caractères) :"; git grep -nE "(AKIA|ASIA)[A-Z0-9]{16}" || echo "   -> aucune"; echo; echo "3) git grep -nEi \"AKIA|secret|password\s*=\" (occurrences = références, aucune valeur) :"; git grep -nEi "AKIA|secret|password\s*=" -- "*.tf" "*.yml" "*.sh" "*.tftpl" | cut -c1-160
+# 2026-11-30 22:59:02 CET — msi-Thin-15-B13UDX
+1) git ls-files | grep -E "tfstate|\.terraform/|tfvars$" (attendu : vide)
+   -> vide
+
+2) Clés d accès AWS (AKIA/ASIA + 16 caractères) :
+   -> aucune
+
+3) git grep -nEi "AKIA|secret|password\s*=" (occurrences = références, aucune valeur) :
+.github/workflows/terraform.yml:6:#      secrets AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY / AWS_SESSION_TOKEN.
+.github/workflows/terraform.yml:45:    name: "Qualité : fmt, validate, secrets"
+.github/workflows/terraform.yml:69:      - name: Aucun secret ni état dans le dépôt
+.github/workflows/terraform.yml:74:          if git grep -nE '(AKIA|ASIA)[A-Z0-9]{16}|aws_secret_access_key[[:space:]]*=' -- . ':!.github/workflows/terraform.ym
+.github/workflows/terraform.yml:77:          echo "OK : aucun secret détecté"
+.github/workflows/terraform.yml:98:      HAS_KEYS: ${{ secrets.AWS_ACCESS_KEY_ID != '' }}
+.github/workflows/terraform.yml:124:          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+.github/workflows/terraform.yml:125:          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+.github/workflows/terraform.yml:126:          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+.github/workflows/terraform.yml:282:          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+.github/workflows/terraform.yml:283:          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+.github/workflows/terraform.yml:284:          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+bootstrap/github-oidc.tf:1:# Identité fédérée GitHub Actions -> AWS : aucun secret long terme dans GitHub.
+bootstrap/github-oidc.tf:140:      "secretsmanager:CreateSecret",
+bootstrap/github-oidc.tf:141:      "secretsmanager:DeleteSecret",
+bootstrap/github-oidc.tf:142:      "secretsmanager:DescribeSecret",
+bootstrap/github-oidc.tf:143:      "secretsmanager:RotateSecret",
+bootstrap/github-oidc.tf:144:      "secretsmanager:TagResource",
+bootstrap/github-oidc.tf:145:      "secretsmanager:PutSecretValue",
+bootstrap/versions.tf:3:# il ne contient aucun secret et peut être recréé par import si nécessaire.
+environments/dev/outputs.tf:70:output "db_master_secret_arn" {
+environments/dev/outputs.tf:71:  description = "ARN du secret Secrets Manager du mot de passe administrateur (valeur jamais exposée)."
+environments/dev/outputs.tf:72:  value       = module.database.master_user_secret_arn
+environments/dev/variables.tf:2:# de l'environnement (versionnée, sans secret) ; terraform.tfvars (ignoré par Git) peut les surcharger.
+environments/prod/outputs.tf:70:output "db_master_secret_arn" {
+environments/prod/outputs.tf:71:  description = "ARN du secret Secrets Manager du mot de passe administrateur (valeur jamais exposée)."
+environments/prod/outputs.tf:72:  value       = module.database.master_user_secret_arn
+environments/prod/variables.tf:2:# de l'environnement (versionnée, sans secret) ; terraform.tfvars (ignoré par Git) peut les surcharger.
+environments/test/outputs.tf:70:output "db_master_secret_arn" {
+environments/test/outputs.tf:71:  description = "ARN du secret Secrets Manager du mot de passe administrateur (valeur jamais exposée)."
+environments/test/outputs.tf:72:  value       = module.database.master_user_secret_arn
+environments/test/variables.tf:2:# de l'environnement (versionnée, sans secret) ; terraform.tfvars (ignoré par Git) peut les surcharger.
+modules/database/main.tf:2:# TLS imposé, mot de passe généré et conservé par AWS (Secrets Manager), jamais dans Git
+modules/database/main.tf:52:  manage_master_user_password = true
+modules/database/outputs.tf:16:output "master_user_secret_arn" {
+modules/database/outputs.tf:17:  description = "ARN du secret Secrets Manager contenant le mot de passe administrateur (géré par AWS)."
+modules/database/outputs.tf:18:  value       = try(aws_db_instance.this.master_user_secret[0].secret_arn, null)
+modules/database/variables.tf:77:  description = "Nom de l'utilisateur administrateur (le mot de passe est généré et stocké par AWS dans Secrets Manager)."
+scripts/log-cmd.sh:20:    -e 's/(AKIA|ASIA)[A-Z0-9]{16}/\1****************/g' \
+scripts/log-cmd.sh:21:    -e 's/("?(SecretAccessKey|SessionToken|secret_access_key|session_token|aws_secret_access_key|aws_session_token|password|Password)"?[[:
+# exit code: 0
