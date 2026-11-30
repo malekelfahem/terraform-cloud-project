@@ -125,11 +125,13 @@ data "aws_iam_policy_document" "state_bucket" {
     }
   }
 
-  # Accès réservé au pipeline et aux administrateurs autorisés.
+  # Accès réservé au pipeline et aux administrateurs autorisés. La gestion de la policy elle-même
+  # reste soumise aux seules permissions IAM : évite un verrouillage définitif du bucket si un ARN
+  # autorisé était erroné (AWS Academy : pas d'utilisateur racine pour corriger).
   statement {
-    sid     = "DenyUnauthorizedPrincipals"
-    effect  = "Deny"
-    actions = ["s3:*"]
+    sid         = "DenyUnauthorizedPrincipals"
+    effect      = "Deny"
+    not_actions = ["s3:GetBucketPolicy", "s3:PutBucketPolicy", "s3:DeleteBucketPolicy"]
     resources = [
       aws_s3_bucket.state.arn,
       "${aws_s3_bucket.state.arn}/*",

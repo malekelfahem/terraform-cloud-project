@@ -50,7 +50,7 @@ resource "aws_iam_role" "plan" {
   count = var.enable_github_oidc ? 1 : 0
 
   name                 = "${var.project_name}-github-plan"
-  description          = "GitHub Actions : terraform plan (lecture seule + accès à l'état)"
+  description          = "GitHub Actions: terraform plan (read-only + state access)"
   assume_role_policy   = data.aws_iam_policy_document.plan_trust[0].json
   max_session_duration = 3600
 }
@@ -117,7 +117,7 @@ resource "aws_iam_role" "apply" {
   count = var.enable_github_oidc ? 1 : 0
 
   name                 = "${var.project_name}-github-apply"
-  description          = "GitHub Actions : terraform apply depuis un environnement protégé"
+  description          = "GitHub Actions: terraform apply from a protected environment"
   assume_role_policy   = data.aws_iam_policy_document.apply_trust[0].json
   max_session_duration = 3600
 }
