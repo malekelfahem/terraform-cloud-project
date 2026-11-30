@@ -12,3 +12,8 @@ output "alb_log_prefix" {
   description = "Préfixe des access logs de l'ALB dans le bucket."
   value       = local.alb_log_prefix
 }
+
+output "alb_logs_bucket" {
+  description = "Nom du bucket à passer à l'ALB pour ses access logs (dépend de la policy : l'ALB n'est créé qu'une fois l'écriture autorisée)."
+  value       = aws_s3_bucket_policy.this.bucket
+}
