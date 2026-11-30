@@ -1,11 +1,11 @@
 output "bucket_id" {
   description = "Nom du bucket S3."
-  value       = aws_s3_bucket.this.id
+  value       = local.bucket_id
 }
 
 output "bucket_arn" {
   description = "ARN du bucket S3 (utilisé pour la policy IAM des instances)."
-  value       = aws_s3_bucket.this.arn
+  value       = local.bucket_arn
 }
 
 output "alb_log_prefix" {
