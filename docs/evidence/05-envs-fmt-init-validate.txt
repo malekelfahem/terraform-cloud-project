@@ -1,0 +1,13 @@
+$ terraform fmt -check -recursive && echo "fmt: aucune différence" && for e in dev test prod; do echo "== environments/$e"; terraform -chdir=environments/$e init -backend=false -input=false -no-color >/dev/null && terraform -chdir=environments/$e validate -no-color || exit 1; done
+# 2026-11-30 22:48:55 CET — msi-Thin-15-B13UDX
+fmt: aucune différence
+== environments/dev
+Success! The configuration is valid.
+
+== environments/test
+Success! The configuration is valid.
+
+== environments/prod
+Success! The configuration is valid.
+
+# exit code: 0
