@@ -1,6 +1,10 @@
-# Questions et blocages (à traiter au réveil)
+# Questions et blocages
 
-## Q1 — BLOQUANT : accès AWS (AWS Academy Learner Lab)
+> Mise à jour 2026-11-30 23:55 : **Q1, Q2, Q3 résolues** (identifiants du lab configurés par toi dans
+> `~/.aws/credentials`, dépôt rendu public avec ton accord, reviewers test/prod et protection de `main`
+> activés, identifiants temporaires enregistrés dans les secrets GitHub avec ton accord).
+
+## Q1 — ✅ RÉSOLU : accès AWS (AWS Academy Learner Lab)
 
 Je ne peux pas utiliser le lien Canvas (`awsacademy.instructure.com`) : il exige ta connexion
 personnelle, et aucun identifiant AWS n'est présent sur la machine. Tout ce qui ne dépend pas d'AWS
@@ -31,21 +35,21 @@ scripts/destroy-and-audit.sh            # destroy dev + audit (OBLIGATOIRE aprè
 Une session du lab dure ~4 h ; si elle expire pendant `apply`, relance le lab, recopie les
 identifiants et relance la même commande (l'état est dans S3, Terraform reprend où il en était).
 
-## Q2 — Validation manuelle des environnements GitHub (reviewers)
+## Q2 — ✅ RÉSOLU : validation manuelle des environnements GitHub (reviewers)
 
 Le dépôt est **privé** sur un compte GitHub gratuit : GitHub refuse les *required reviewers*
 (test/prod) et la protection de la branche `main` (HTTP 422/403). Options :
 
 - **Rendre le dépôt public** (il ne contient aucun secret, c'est vérifié par le pipeline) :
-  `gh repo edit malekelfahem/terraform-cloud-project --visibility public --accept-visibility-change-consequences`
+  `gh api -X PATCH repos/malekelfahem/terraform-cloud-project -f visibility=public`
   puis `scripts/github-protect.sh` (ajoute les reviewers et protège `main`) ;
 - ou activer **GitHub Education / Pro** (gratuit pour les étudiants) puis `scripts/github-protect.sh`.
 
 En attendant : `prod` ne peut être déployé que depuis `main` (règle de l'environnement + condition du job).
 
-## Q3 — Accès de l'encadrant au dépôt
+## Q3 — ✅ RÉSOLU (dépôt public) : accès de l'encadrant au dépôt
 
-Livrable « dépôt accessible à l'encadrant » : `gh repo edit … --visibility public` (voir Q2) ou
+Livrable « dépôt accessible à l'encadrant » : `gh api -X PATCH repos/<dépôt> -f visibility=public` (voir Q2) ou
 `gh api -X PUT repos/malekelfahem/terraform-cloud-project/collaborators/<login-encadrant> -f permission=read`.
 
 ## Q4 — Captures console
