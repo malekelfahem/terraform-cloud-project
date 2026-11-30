@@ -58,9 +58,10 @@ resource "aws_subnet" "public" {
 resource "aws_subnet" "app" {
   for_each = local.az_index
 
-  vpc_id            = aws_vpc.this.id
-  availability_zone = each.key
-  cidr_block        = var.app_subnet_cidrs[each.value]
+  vpc_id                  = aws_vpc.this.id
+  availability_zone       = each.key
+  cidr_block              = var.app_subnet_cidrs[each.value]
+  map_public_ip_on_launch = false
 
   tags = {
     Name = "${var.name_prefix}-app-${local.az_suffix[each.key]}"
@@ -71,9 +72,10 @@ resource "aws_subnet" "app" {
 resource "aws_subnet" "db" {
   for_each = local.az_index
 
-  vpc_id            = aws_vpc.this.id
-  availability_zone = each.key
-  cidr_block        = var.db_subnet_cidrs[each.value]
+  vpc_id                  = aws_vpc.this.id
+  availability_zone       = each.key
+  cidr_block              = var.db_subnet_cidrs[each.value]
+  map_public_ip_on_launch = false
 
   tags = {
     Name = "${var.name_prefix}-db-${local.az_suffix[each.key]}"
