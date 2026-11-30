@@ -1,0 +1,21 @@
+$ for m in network security load-balancer compute database storage; do echo "== modules/$m"; terraform -chdir=modules/$m init -backend=false -input=false -no-color >/dev/null && terraform -chdir=modules/$m validate -no-color || exit 1; done
+# 2026-11-30 22:42:27 CET — msi-Thin-15-B13UDX
+== modules/network
+Success! The configuration is valid.
+
+== modules/security
+Success! The configuration is valid.
+
+== modules/load-balancer
+Success! The configuration is valid.
+
+== modules/compute
+Success! The configuration is valid.
+
+== modules/database
+Success! The configuration is valid.
+
+== modules/storage
+Success! The configuration is valid.
+
+# exit code: 0

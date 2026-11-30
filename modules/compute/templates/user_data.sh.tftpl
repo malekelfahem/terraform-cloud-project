@@ -1,0 +1,32 @@
+#!/bin/bash
+# Application de démonstration : nginx + page affichant le nom d'hôte, l'ID d'instance et l'AZ.
+# Métadonnées lues via IMDSv2 (jeton de session obligatoire).
+set -euxo pipefail
+
+dnf install -y nginx
+
+IMDS=http://169.254.169.254/latest
+TOKEN=$(curl -sf -X PUT "$IMDS/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
+md() { curl -sf -H "X-aws-ec2-metadata-token: $TOKEN" "$IMDS/meta-data/$1"; }
+
+INSTANCE_ID=$(md instance-id)
+AZ=$(md placement/availability-zone)
+LOCAL_IP=$(md local-ipv4)
+HOST=$(hostname)
+
+cat > /usr/share/nginx/html/index.html <<HTML
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Terraform Cloud Project</title></head>
+<body style="font-family:sans-serif;max-width:40rem;margin:3rem auto">
+<h1>Terraform Cloud Project</h1>
+<p>Projet : <b>${project}</b> — Environnement : <b>${environment}</b></p>
+<p>Host: <b>$HOST</b></p>
+<p>Instance ID: <b>$INSTANCE_ID</b></p>
+<p>Availability Zone: <b>$AZ</b></p>
+<p>IP privée : $LOCAL_IP</p>
+</body>
+</html>
+HTML
+
+systemctl enable --now nginx

@@ -33,3 +33,6 @@ backend.hcl
 
 # Livrables générés
 docs/*.zip
+
+# Les modules ne figent pas les versions de fournisseurs (lock files commités seulement pour les racines)
+modules/**/.terraform.lock.hcl
