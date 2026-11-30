@@ -7,7 +7,9 @@ cd "$ROOT"
 export PATH="$HOME/.local/bin:$PATH"
 export AWS_REGION="${AWS_REGION:-us-east-1}" AWS_DEFAULT_REGION="${AWS_REGION:-us-east-1}"
 export TF_VAR_aws_region="$AWS_REGION"
-[[ -n "${INSTANCE_PROFILE_NAME:-}" ]] && export TF_VAR_existing_instance_profile_name="$INSTANCE_PROFILE_NAME"
+if [[ -n "${INSTANCE_PROFILE_NAME:-}" ]]; then
+  export TF_VAR_existing_instance_profile_name="$INSTANCE_PROFILE_NAME" TF_VAR_s3_bucket_creation_method=cli
+fi
 LOG="$ROOT/scripts/log-cmd.sh"
 B="$(terraform -chdir=bootstrap output -raw state_bucket_name)"
 

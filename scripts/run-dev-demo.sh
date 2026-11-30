@@ -14,8 +14,10 @@ export PATH="$HOME/.local/bin:$PATH"
 export AWS_REGION="${AWS_REGION:-us-east-1}" AWS_DEFAULT_REGION="${AWS_REGION:-us-east-1}"
 export TF_IN_AUTOMATION=1
 export TF_VAR_aws_region="$AWS_REGION"
+# Mode AWS Academy (INSTANCE_PROFILE_NAME défini) : profil d'instance du lab + buckets créés par la CLI.
 if [[ -n "${INSTANCE_PROFILE_NAME:-}" ]]; then
   export TF_VAR_existing_instance_profile_name="$INSTANCE_PROFILE_NAME"
+  export TF_VAR_s3_bucket_creation_method=cli
 fi
 LOG="$ROOT/scripts/log-cmd.sh"
 DEV="environments/dev"
@@ -50,7 +52,7 @@ step_identity() {
 
 step_bootstrap() {
   local args=(-var "aws_region=$AWS_REGION")
-  [[ -n "${INSTANCE_PROFILE_NAME:-}" ]] && args+=(-var "enable_github_oidc=false")
+  [[ -n "${INSTANCE_PROFILE_NAME:-}" ]] && args+=(-var "enable_github_oidc=false" -var "bucket_creation_method=cli")
   $LOG 11-bootstrap-init "terraform -chdir=bootstrap init -input=false -no-color"
   $LOG 12-bootstrap-apply "terraform -chdir=bootstrap apply -auto-approve -input=false -no-color ${args[*]}"
   $LOG 13-bootstrap-output "terraform -chdir=bootstrap output -no-color"
