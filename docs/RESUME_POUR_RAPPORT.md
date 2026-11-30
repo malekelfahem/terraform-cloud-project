@@ -47,6 +47,8 @@ Learner Lab, us-east-1) · CI/CD : GitHub Actions · Travail individuel, Git en 
 
 Chaque module : `main.tf`, `variables.tf` (typées, décrites, validées), `outputs.tf`, `versions.tf`,
 `README.md`. `terraform validate` OK ×6 : `evidence/03-modules-validate.txt`.
+- **24 tests `terraform test`** avec fournisseur AWS simulé (unitaires par module + intégration dev) : `evidence/09-terraform-test.txt`.
+- Revue avant apply : descriptions SG en ASCII (refusées sinon par l'API EC2), policy du bucket d'état non verrouillante (`evidence/08-revalidate-after-review.txt`).
 
 ## Phase 4 — Environnements
 
@@ -66,7 +68,7 @@ accès web, répartition (20 requêtes), panne (terminate + 40 requêtes + rempl
 ## Phase 6 — CI/CD
 
 - `.github/workflows/terraform.yml` : PR / push `main` / manuel (environnement + plan|apply).
-- Job qualité (`fmt -check -recursive`, `validate` des 10 racines, détection de secrets et d'états) ;
+- Job qualité (`fmt -check -recursive`, `validate` des 10 racines, `terraform test`, détection de secrets et d'états) ;
   job plan en matrice dev/test/prod (`init -input=false`, `validate`, `plan -out=tfplan`, `show -no-color > plan.txt`, artefact + commentaire de PR + résumé, ID de compte masqué) ;
   job apply manuel dans un GitHub Environment, **prod uniquement depuis `main`**.
 - Authentification : OIDC (compte standard) ou identifiants temporaires du lab dans les secrets GitHub.
@@ -92,7 +94,7 @@ certificat) ; double mode d'authentification CI ; rôles CI plan/apply séparés
 
 Installation sans sudo ; absence d'identifiants AWS ; restrictions AWS Academy ; lenteur des `init`
 (cache de plugins) ; AMI sensible (`insecure_value`) ; ordre ALB/policy S3 (dépendance explicite) ;
-tags non propagés aux ASG ; tfvars ignorés vs pipeline ; reviewers GitHub indisponibles en privé gratuit ;
+tags non propagés aux ASG ; descriptions SG non ASCII ; risque de verrouillage du bucket d'état ; tests hors ligne (mocks) ; tfvars ignorés vs pipeline ; reviewers GitHub indisponibles en privé gratuit ;
 actions Node 20 dépréciées ; pipeline robuste sans identifiants.
 
 ## Preuves
@@ -105,5 +107,7 @@ actions Node 20 dépréciées ; pipeline robuste sans identifiants.
 | `evidence/05-envs-fmt-init-validate.txt` | `fmt -check`, `init`, `validate` dev/test/prod |
 | `evidence/06-pipeline-run.txt` | Run GitHub Actions vert |
 | `evidence/07-git-hygiene.txt` | Aucun état, tfvars ni clé dans Git |
+| `evidence/08-revalidate-after-review.txt` | fmt/validate après corrections de revue |
+| `evidence/09-terraform-test.txt` | 24 tests Terraform hors ligne réussis |
 | `evidence/10-*` → `33-*` | Déploiement et tests (après accès AWS) |
 | `evidence/40-*` → `42-*` | Destruction et audit (après accès AWS) |
