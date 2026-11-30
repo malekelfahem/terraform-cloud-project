@@ -5,6 +5,7 @@ owner             = "malekelfahem"
 github_repository = "malekelfahem/terraform-cloud-project"
 
 # AWS Academy Learner Lab : création de rôles/fournisseurs IAM interdite -> false.
-enable_github_oidc = false
+enable_github_oidc     = false
+bucket_creation_method = "cli" # la SCP du lab bloque la lecture Object Lock de aws_s3_bucket
 
 # admin_principal_arns = ["arn:aws:iam::123456789012:role/MonRoleAdmin"]

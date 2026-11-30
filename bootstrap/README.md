@@ -36,7 +36,9 @@ terraform -chdir=environments/dev init \
 ## AWS Academy Learner Lab
 
 Le Learner Lab interdit `iam:CreateRole` et `iam:CreateOpenIDConnectProvider` : mettre
-`enable_github_oidc = false`. Seul le bucket d'état est créé ; le pipeline s'authentifie alors avec
+`enable_github_oidc = false` et `bucket_creation_method = "cli"` (la SCP du lab refuse la lecture
+Object Lock que la ressource `aws_s3_bucket` effectue toujours : le bucket est créé par l'AWS CLI,
+sa configuration de sécurité reste en Terraform). Seul le bucket d'état est créé ; le pipeline s'authentifie alors avec
 les identifiants **temporaires** du lab stockés dans les secrets GitHub (voir README principal).
 
 ## État du bootstrap

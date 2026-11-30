@@ -66,14 +66,14 @@ data "aws_iam_policy_document" "state_access" {
   statement {
     sid       = "ListStateBucket"
     actions   = ["s3:ListBucket", "s3:GetBucketVersioning", "s3:GetBucketLocation"]
-    resources = [aws_s3_bucket.state.arn]
+    resources = [local.state_bucket_arn]
   }
 
   # Lecture/écriture de l'état et du fichier de verrou (use_lockfile = *.tflock).
   statement {
     sid       = "ReadWriteStateAndLock"
     actions   = ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"]
-    resources = ["${aws_s3_bucket.state.arn}/*/terraform.tfstate", "${aws_s3_bucket.state.arn}/*/terraform.tfstate.tflock"]
+    resources = ["${local.state_bucket_arn}/*/terraform.tfstate", "${local.state_bucket_arn}/*/terraform.tfstate.tflock"]
   }
 }
 

@@ -1,6 +1,6 @@
 output "state_bucket_name" {
   description = "Bucket S3 de l'état Terraform (à passer à -backend-config=bucket=...)."
-  value       = aws_s3_bucket.state.id
+  value       = local.state_bucket_id
 }
 
 output "aws_region" {
@@ -20,5 +20,5 @@ output "github_apply_role_arn" {
 
 output "backend_init_command" {
   description = "Commande d'initialisation d'un environnement."
-  value       = "terraform init -backend-config=\"bucket=${aws_s3_bucket.state.id}\" -backend-config=\"region=${data.aws_region.current.name}\""
+  value       = "terraform init -backend-config=\"bucket=${local.state_bucket_id}\" -backend-config=\"region=${data.aws_region.current.name}\""
 }
