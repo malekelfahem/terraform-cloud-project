@@ -18,7 +18,7 @@ mask() {
   sed -E \
     -e 's/\x1b\[[0-9;]*[A-Za-z]//g' \
     -e 's/(AKIA|ASIA)[A-Z0-9]{16}/\1****************/g' \
-    -e 's/("?(SecretAccessKey|SessionToken|secret_access_key|session_token|aws_secret_access_key|aws_session_token|password|Password)"?[[:space:]]*[:=][[:space:]]*"?)[^",[:space:]]+/\1****/g' \
+    -e 's/("?(SecretAccessKey|SessionToken|secret_access_key|session_token|aws_secret_access_key|aws_session_token|password|Password)"?[[:space:]]*[:=][[:space:]]*"?)[^",[:space:]]{8,}/\1****/g' \
     -e 's/(X-aws-ec2-metadata-token:[[:space:]]*)[^[:space:]"]+/\1****/g'
 }
 
