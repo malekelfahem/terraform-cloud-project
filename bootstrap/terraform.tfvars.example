@@ -1,0 +1,10 @@
+# Copier en terraform.tfvars (ignoré par Git) et adapter.
+aws_region        = "us-east-1" # AWS Academy : us-east-1 ou us-west-2 uniquement
+project_name      = "cloud5"
+owner             = "malekelfahem"
+github_repository = "malekelfahem/terraform-cloud-project"
+
+# AWS Academy Learner Lab : création de rôles/fournisseurs IAM interdite -> false.
+enable_github_oidc = false
+
+# admin_principal_arns = ["arn:aws:iam::123456789012:role/MonRoleAdmin"]
