@@ -1,0 +1,28 @@
+$ echo "== fmt"; terraform fmt -check -recursive && echo "aucune différence"; echo; echo "== validate"; for d in bootstrap modules/* environments/*; do printf "%-28s " $d; terraform -chdir=$d validate -no-color | head -1; done; echo; echo "== fichiers interdits suivis"; git ls-files | grep -E "tfstate|\.terraform/|tfvars$" || echo "aucun"; echo; echo "== clés AWS"; git grep -nE "(AKIA|ASIA)[A-Z0-9]{16}" || echo "aucune"; echo; echo "== git status (main)"; git status --short --branch
+# 2026-11-30 23:07:02 CET — msi-Thin-15-B13UDX
+== fmt
+aucune différence
+
+== validate
+bootstrap                    Success! The configuration is valid.
+modules/compute              Success! The configuration is valid.
+modules/database             Success! The configuration is valid.
+modules/load-balancer        Success! The configuration is valid.
+modules/network              Success! The configuration is valid.
+modules/security             Success! The configuration is valid.
+modules/storage              Success! The configuration is valid.
+environments/dev             Success! The configuration is valid.
+environments/prod            Success! The configuration is valid.
+environments/test            Success! The configuration is valid.
+
+== fichiers interdits suivis
+aucun
+
+== clés AWS
+aucune
+
+== git status (main)
+## chore/final-checks
+ M docs/evidence/06-pipeline-run.txt
+?? docs/evidence/50-final-checks.txt
+# exit code: 0

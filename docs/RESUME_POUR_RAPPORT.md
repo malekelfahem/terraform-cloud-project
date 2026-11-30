@@ -21,8 +21,8 @@ Learner Lab, us-east-1) · CI/CD : GitHub Actions · Travail individuel, Git en 
 - Arborescence exigée par le sujet, `.gitignore` strict (états, `.terraform/`, `*.tfvars` sauf
   `.example`, `tfplan`, `plan.txt`, `backend.hcl`), licence MIT, README.
 - Dépôt GitHub privé créé avec `gh repo create` ; travail en branches `feature/modules`,
-  `feature/bootstrap`, `feature/environments`, `feature/cicd`, `feature/docs`, fusionnées par Pull Requests
-  (#1 à #5), commits atomiques en Conventional Commits.
+  `feature/bootstrap`, `feature/environments`, `feature/cicd`, `feature/docs`, `feature/tests-hardening`, `chore/final-checks`, fusionnées par Pull Requests
+  (#1 à #7), commits atomiques en Conventional Commits.
 - Script de preuves `scripts/log-cmd.sh` (sortie affichée + enregistrée, secrets masqués).
 
 ## Phase 2 — Bootstrap (backend + identité du pipeline)
@@ -72,7 +72,7 @@ accès web, répartition (20 requêtes), panne (terminate + 40 requêtes + rempl
   job plan en matrice dev/test/prod (`init -input=false`, `validate`, `plan -out=tfplan`, `show -no-color > plan.txt`, artefact + commentaire de PR + résumé, ID de compte masqué) ;
   job apply manuel dans un GitHub Environment, **prod uniquement depuis `main`**.
 - Authentification : OIDC (compte standard) ou identifiants temporaires du lab dans les secrets GitHub.
-- PR #4 : pipeline **vert** (run 46521860146) ; plan effectif dès que les secrets AWS sont configurés. Preuve : `evidence/06-pipeline-run.txt`.
+- PRs #4 à #6 : pipeline **vert** (dernier run 46523247804, tests inclus) ; plan effectif dès que les secrets AWS sont configurés. Preuve : `evidence/06-pipeline-run.txt`.
 
 ## Phase 7 — Documentation
 
@@ -109,5 +109,6 @@ actions Node 20 dépréciées ; pipeline robuste sans identifiants.
 | `evidence/07-git-hygiene.txt` | Aucun état, tfvars ni clé dans Git |
 | `evidence/08-revalidate-after-review.txt` | fmt/validate après corrections de revue |
 | `evidence/09-terraform-test.txt` | 24 tests Terraform hors ligne réussis |
+| `evidence/50-final-checks.txt` | Vérification finale : fmt, validate ×10, aucun fichier interdit ni clé |
 | `evidence/10-*` → `33-*` | Déploiement et tests (après accès AWS) |
 | `evidence/40-*` → `42-*` | Destruction et audit (après accès AWS) |
