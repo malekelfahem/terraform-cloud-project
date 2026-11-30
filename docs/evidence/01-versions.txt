@@ -1,0 +1,10 @@
+$ terraform version; aws --version; gh --version | head -1; jq --version; git --version
+# 2026-11-30 22:36:22 CET — msi-Thin-15-B13UDX
+Terraform v1.17.2
+on linux_amd64
+
+aws-cli/2.42.7 Python/3.14.10 Linux/7.0.0-44-generic exe/x86_64.ubuntu.26
+gh version 2.46.0 (2025-12-13 Ubuntu 2.46.0-4)
+jq-1.8.1
+git version 2.53.0
+# exit code: 0

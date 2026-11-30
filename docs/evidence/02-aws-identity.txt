@@ -1,0 +1,5 @@
+$ aws sts get-caller-identity
+# 2026-11-30 22:36:22 CET — msi-Thin-15-B13UDX
+
+aws: [ERROR]: An error occurred (NoCredentials): Unable to locate credentials. You can configure credentials by running "aws login".
+# exit code: 253
