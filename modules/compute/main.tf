@@ -12,7 +12,7 @@ locals {
 
 resource "aws_launch_template" "app" {
   name_prefix            = "${var.name_prefix}-lt-"
-  description            = "Serveurs web ${var.name_prefix} (nginx)"
+  description            = "Web servers ${var.name_prefix} (nginx)"
   image_id               = data.aws_ssm_parameter.ami.insecure_value
   instance_type          = var.instance_type
   vpc_security_group_ids = var.security_group_ids

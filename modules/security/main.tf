@@ -1,4 +1,5 @@
 # Security Groups en chaîne ALB -> App -> DB, et rôle IAM d'instance (SSM + S3 du projet).
+# NB : les descriptions de SG et de règles sont en ASCII (contrainte de l API EC2 : ni accents ni apostrophes).
 # Les règles sont des ressources séparées (aws_vpc_security_group_*_rule) : pas de cycle
 # entre groupes qui se référencent mutuellement, et chaque règle est lisible dans le plan.
 
@@ -6,7 +7,7 @@
 
 resource "aws_security_group" "alb" {
   name        = "${var.name_prefix}-alb-sg"
-  description = "ALB : HTTP/HTTPS depuis Internet, sortie vers les instances uniquement"
+  description = "ALB: HTTP/HTTPS from Internet, egress to app instances only"
   vpc_id      = var.vpc_id
 
   tags = {
@@ -16,7 +17,7 @@ resource "aws_security_group" "alb" {
 
 resource "aws_security_group" "app" {
   name        = "${var.name_prefix}-app-sg"
-  description = "Instances : trafic web uniquement depuis le SG de l'ALB, aucun SSH"
+  description = "App instances: web traffic from ALB SG only, no SSH"
   vpc_id      = var.vpc_id
 
   tags = {
@@ -26,7 +27,7 @@ resource "aws_security_group" "app" {
 
 resource "aws_security_group" "db" {
   name        = "${var.name_prefix}-db-sg"
-  description = "RDS : port base uniquement depuis le SG applicatif"
+  description = "RDS: database port from app SG only"
   vpc_id      = var.vpc_id
 
   tags = {
@@ -49,7 +50,7 @@ resource "aws_vpc_security_group_ingress_rule" "alb_web" {
   for_each = local.alb_ingress
 
   security_group_id = aws_security_group.alb.id
-  description       = "Web depuis ${each.value.cidr} (port ${each.value.port})"
+  description       = "Web from ${each.value.cidr} port ${each.value.port}"
   cidr_ipv4         = each.value.cidr
   ip_protocol       = "tcp"
   from_port         = each.value.port
@@ -58,7 +59,7 @@ resource "aws_vpc_security_group_ingress_rule" "alb_web" {
 
 resource "aws_vpc_security_group_egress_rule" "alb_to_app" {
   security_group_id            = aws_security_group.alb.id
-  description                  = "Vers les instances applicatives"
+  description                  = "To app instances"
   referenced_security_group_id = aws_security_group.app.id
   ip_protocol                  = "tcp"
   from_port                    = var.app_port
@@ -68,7 +69,7 @@ resource "aws_vpc_security_group_egress_rule" "alb_to_app" {
 # --- App
 resource "aws_vpc_security_group_ingress_rule" "app_from_alb" {
   security_group_id            = aws_security_group.app.id
-  description                  = "Web uniquement depuis l'ALB"
+  description                  = "Web from ALB SG only"
   referenced_security_group_id = aws_security_group.alb.id
   ip_protocol                  = "tcp"
   from_port                    = var.app_port
@@ -80,7 +81,7 @@ resource "aws_vpc_security_group_egress_rule" "app_outbound" {
   for_each = { https = 443, http = 80 }
 
   security_group_id = aws_security_group.app.id
-  description       = "Sortie ${upper(each.key)} (paquets, SSM, S3) via NAT"
+  description       = "Outbound ${upper(each.key)} (packages, SSM, S3) via NAT"
   cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "tcp"
   from_port         = each.value
@@ -89,7 +90,7 @@ resource "aws_vpc_security_group_egress_rule" "app_outbound" {
 
 resource "aws_vpc_security_group_egress_rule" "app_to_db" {
   security_group_id            = aws_security_group.app.id
-  description                  = "Vers la base de données"
+  description                  = "To database"
   referenced_security_group_id = aws_security_group.db.id
   ip_protocol                  = "tcp"
   from_port                    = var.db_port
@@ -99,7 +100,7 @@ resource "aws_vpc_security_group_egress_rule" "app_to_db" {
 # --- DB (aucune règle de sortie : la base n'initie aucune connexion)
 resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
   security_group_id            = aws_security_group.db.id
-  description                  = "Base uniquement depuis le SG applicatif"
+  description                  = "Database from app SG only"
   referenced_security_group_id = aws_security_group.app.id
   ip_protocol                  = "tcp"
   from_port                    = var.db_port
@@ -127,7 +128,7 @@ resource "aws_iam_role" "instance" {
   count = local.create_instance_role ? 1 : 0
 
   name               = "${var.name_prefix}-instance-role"
-  description        = "Instances applicatives : SSM Session Manager + accès limité au bucket du projet"
+  description        = "App instances: SSM Session Manager + scoped access to the project bucket"
   assume_role_policy = data.aws_iam_policy_document.ec2_assume.json
 }
 
