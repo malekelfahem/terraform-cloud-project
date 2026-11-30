@@ -1,7 +1,21 @@
 mock_provider "aws" {
+  mock_resource "aws_s3_bucket" {
+    defaults = { id = "cloud5-dev-assets-123456789012", arn = "arn:aws:s3:::cloud5-dev-assets-123456789012" }
+  }
+
   override_data {
     target = data.aws_caller_identity.current
     values = { account_id = "123456789012" }
+  }
+
+  override_data {
+    target = data.aws_region.current
+    values = { name = "us-east-1" }
+  }
+
+  override_data {
+    target = data.aws_partition.current
+    values = { partition = "aws" }
   }
 
   override_data {
@@ -24,7 +38,7 @@ run "bucket_securise" {
   command = apply
 
   assert {
-    condition     = aws_s3_bucket.this.bucket == "cloud5-dev-assets-123456789012"
+    condition     = local.bucket_id == "cloud5-dev-assets-123456789012"
     error_message = "Nom <projet>-<env>-assets-<compte> attendu."
   }
 
@@ -60,4 +74,33 @@ run "refus_transition_trop_courte" {
   }
 
   expect_failures = [var.log_transition_days]
+}
+
+run "mode_cli_aws_academy" {
+  command = plan
+
+  variables {
+    bucket_creation_method = "cli"
+    tags                   = { Project = "cloud5" }
+  }
+
+  assert {
+    condition     = length(aws_s3_bucket.this) == 0 && length(terraform_data.bucket) == 1
+    error_message = "Mode cli : pas de ressource aws_s3_bucket, création par terraform_data."
+  }
+
+  assert {
+    condition     = terraform_data.bucket[0].input.name == "cloud5-dev-assets-123456789012"
+    error_message = "Nom de bucket attendu en mode cli."
+  }
+}
+
+run "refus_methode_inconnue" {
+  command = plan
+
+  variables {
+    bucket_creation_method = "console"
+  }
+
+  expect_failures = [var.bucket_creation_method]
 }

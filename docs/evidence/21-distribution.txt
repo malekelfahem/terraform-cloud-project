@@ -1,0 +1,14 @@
+$ for i in $(seq 1 20); do curl -s --max-time 5 http://cloud5-dev-alb-1956739886.us-east-1.elb.amazonaws.com/ | grep -oE 'i-[0-9a-f]{8,17}|(us|eu)-[a-z]+-[0-9][a-z]' | paste -sd' '; done | sort | uniq -c && echo && aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names cloud5-dev-asg --query 'AutoScalingGroups[0].Instances[].{Instance:InstanceId,AZ:AvailabilityZone,State:LifecycleState,Health:HealthStatus}' --output table
+# 2026-11-30 23:57:07 CET — msi-Thin-15-B13UDX
+     11 i-07c0e0b6fceeadac6 us-east-1b
+      9 i-09a6a20366a346dbe us-east-1a
+
+---------------------------------------------------------------
+|                  DescribeAutoScalingGroups                  |
++------------+----------+-----------------------+-------------+
+|     AZ     | Health   |       Instance        |    State    |
++------------+----------+-----------------------+-------------+
+|  us-east-1b|  Healthy |  i-07c0e0b6fceeadac6  |  InService  |
+|  us-east-1a|  Healthy |  i-09a6a20366a346dbe  |  InService  |
++------------+----------+-----------------------+-------------+
+# exit code: 0

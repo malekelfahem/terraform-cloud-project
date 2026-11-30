@@ -62,3 +62,20 @@ variable "enable_alb_log_delivery" {
   type        = bool
   default     = true
 }
+
+variable "bucket_creation_method" {
+  description = "« terraform » : ressource aws_s3_bucket (compte standard). « cli » : création/suppression par l'AWS CLI (AWS Academy, dont la SCP bloque la lecture Object Lock)."
+  type        = string
+  default     = "terraform"
+
+  validation {
+    condition     = contains(["terraform", "cli"], var.bucket_creation_method)
+    error_message = "bucket_creation_method doit valoir terraform ou cli."
+  }
+}
+
+variable "tags" {
+  description = "Tags posés sur le bucket en mode « cli » (en mode « terraform », les default_tags du fournisseur s'appliquent)."
+  type        = map(string)
+  default     = {}
+}

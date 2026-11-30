@@ -1,0 +1,17 @@
+$ aws autoscaling set-desired-capacity --auto-scaling-group-name cloud5-dev-asg --desired-capacity 2 && echo 'Capacité souhaitée : 2' && sleep 120 && aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names cloud5-dev-asg --query 'AutoScalingGroups[0].{Desired:DesiredCapacity,Instances:Instances[].[InstanceId,LifecycleState]}' --output json
+# 2026-12-01 00:03:04 CET — msi-Thin-15-B13UDX
+Capacité souhaitée : 2
+{
+    "Desired": 2,
+    "Instances": [
+        [
+            "i-0c0e4cc123fa3d4ab",
+            "InService"
+        ],
+        [
+            "i-0dbc6f70376d8d5f0",
+            "InService"
+        ]
+    ]
+}
+# exit code: 0

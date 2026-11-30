@@ -10,6 +10,14 @@ Bucket S3 du projet (ressources applicatives et journaux).
 - Policy : refus de tout accès non TLS ; écriture des access logs ALB limitée à `logs/alb/AWSLogs/<compte>/`.
 - Cycle de vie : `logs/` → STANDARD_IA à 30 j, suppression à 90 j ; anciennes versions supprimées après N jours ; uploads multipart incomplets annulés à 7 j.
 
+## Mode AWS Academy (`bucket_creation_method = "cli"`)
+
+La SCP du Learner Lab refuse `s3:GetBucketObjectLockConfiguration`, que le fournisseur AWS lit après
+chaque création de `aws_s3_bucket` (erreur bloquante). En mode `cli`, le bucket est créé et supprimé
+par `scripts/s3-bucket.sh` (`terraform_data` + `local-exec`, idempotent, AWS CLI requise) ; toutes
+les autres ressources (versioning, chiffrement, Block Public Access, cycle de vie, policy) restent
+gérées par Terraform.
+
 ## Exemple
 
 ```hcl
@@ -33,6 +41,8 @@ module "storage" {
 | `log_expiration_days` | `number` | `90` | Nombre de jours de conservation des journaux (préfixe logs/). |
 | `noncurrent_version_expiration_days` | `number` | `30` | Nombre de jours de conservation des anciennes versions d'objets. |
 | `enable_alb_log_delivery` | `bool` | `true` | Ajoute à la policy du bucket l'autorisation d'écriture des access logs de l'ALB (préfixe logs/alb/). |
+| `bucket_creation_method` | `string` | `"terraform"` | « terraform » : ressource aws_s3_bucket ; « cli » : création/suppression par l'AWS CLI (AWS Academy). |
+| `tags` | `map(string)` | `{}` | Tags du bucket en mode « cli ». |
 
 ## Sorties
 

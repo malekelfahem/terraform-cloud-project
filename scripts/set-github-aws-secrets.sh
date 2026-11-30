@@ -22,6 +22,7 @@ if [[ -n "$PLAN_ROLE" && "$PLAN_ROLE" != "null" ]]; then
 else
   if [[ -n "${INSTANCE_PROFILE_NAME:-}" ]]; then
     gh variable set INSTANCE_PROFILE_NAME --repo "$REPO" --body "$INSTANCE_PROFILE_NAME"
+    gh variable set S3_BUCKET_CREATION_METHOD --repo "$REPO" --body "cli"
   fi
   # Exporte les identifiants de la session courante sans les afficher.
   eval "$(aws configure export-credentials --format env)"

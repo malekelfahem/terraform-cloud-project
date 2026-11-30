@@ -4,7 +4,8 @@
 #   1. OIDC (préféré) : variables de dépôt AWS_PLAN_ROLE_ARN / AWS_APPLY_ROLE_ARN (bootstrap).
 #   2. À défaut (AWS Academy, création OIDC interdite) : identifiants TEMPORAIRES du lab dans les
 #      secrets AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY / AWS_SESSION_TOKEN.
-# Variables de dépôt : TF_STATE_BUCKET (sortie du bootstrap), AWS_REGION, INSTANCE_PROFILE_NAME (option).
+# Variables de dépôt : TF_STATE_BUCKET (sortie du bootstrap), AWS_REGION, et pour AWS Academy
+# INSTANCE_PROFILE_NAME=LabInstanceProfile et S3_BUCKET_CREATION_METHOD=cli.
 #
 # Apply : uniquement par déclenchement manuel (workflow_dispatch), dans un GitHub Environment
 # (dev, test, prod). test et prod exigent une approbation (reviewers de l'environnement) ;
@@ -106,6 +107,7 @@ jobs:
       HAS_KEYS: ${{ secrets.AWS_ACCESS_KEY_ID != '' }}
       TF_STATE_BUCKET: ${{ vars.TF_STATE_BUCKET }}
       INSTANCE_PROFILE_NAME: ${{ vars.INSTANCE_PROFILE_NAME }}
+      TF_VAR_s3_bucket_creation_method: ${{ vars.S3_BUCKET_CREATION_METHOD || 'terraform' }}
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v7

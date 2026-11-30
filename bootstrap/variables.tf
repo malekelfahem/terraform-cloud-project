@@ -60,3 +60,14 @@ variable "deployment_environments" {
   type        = list(string)
   default     = ["dev", "test", "prod"]
 }
+
+variable "bucket_creation_method" {
+  description = "« terraform » : ressource aws_s3_bucket (compte standard). « cli » : création par l'AWS CLI (AWS Academy, dont la SCP bloque la lecture Object Lock)."
+  type        = string
+  default     = "terraform"
+
+  validation {
+    condition     = contains(["terraform", "cli"], var.bucket_creation_method)
+    error_message = "bucket_creation_method doit valoir terraform ou cli."
+  }
+}

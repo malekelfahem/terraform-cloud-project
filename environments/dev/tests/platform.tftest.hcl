@@ -50,6 +50,16 @@ mock_provider "aws" {
   }
 
   override_data {
+    target = module.storage.data.aws_partition.current
+    values = { partition = "aws" }
+  }
+
+  override_data {
+    target = module.storage.data.aws_region.current
+    values = { name = "us-east-1" }
+  }
+
+  override_data {
     target = module.storage.data.aws_elb_service_account.current
     values = { arn = "arn:aws:iam::127311923021:root" }
   }

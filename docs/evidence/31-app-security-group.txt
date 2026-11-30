@@ -1,0 +1,15 @@
+$ SG=$(terraform -chdir=environments/dev output -json security_group_ids | jq -r .app); aws ec2 describe-security-group-rules --filters Name=group-id,Values=$SG --query 'SecurityGroupRules[].{Sortant:IsEgress,Proto:IpProtocol,De:FromPort,A:ToPort,Source:ReferencedGroupInfo.GroupId,CIDR:CidrIpv4}' --output table && echo 'Aucune règle port 22 :' && aws ec2 describe-security-group-rules --filters Name=group-id,Values=$SG --query 'SecurityGroupRules[?FromPort==`22`]' --output text | wc -l
+# 2026-12-01 00:05:38 CET — msi-Thin-15-B13UDX
+---------------------------------------------------------------------------
+|                       DescribeSecurityGroupRules                        |
++------+------------+-------+--------+----------+-------------------------+
+|   A  |   CIDR     |  De   | Proto  | Sortant  |         Source          |
++------+------------+-------+--------+----------+-------------------------+
+|  443 |  0.0.0.0/0 |  443  |  tcp   |  True    |  None                   |
+|  80  |  None      |  80   |  tcp   |  False   |  sg-032ae66748708ecbe   |
+|  5432|  None      |  5432 |  tcp   |  True    |  sg-07da6dee1aed321c0   |
+|  80  |  0.0.0.0/0 |  80   |  tcp   |  True    |  None                   |
++------+------------+-------+--------+----------+-------------------------+
+Aucune règle port 22 :
+0
+# exit code: 0

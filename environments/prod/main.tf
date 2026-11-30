@@ -36,6 +36,9 @@ module "storage" {
   name_prefix   = local.name_prefix
   bucket_suffix = data.aws_caller_identity.current.account_id
   force_destroy = var.force_destroy_buckets
+
+  bucket_creation_method = var.s3_bucket_creation_method
+  tags                   = local.common_tags
 }
 
 module "network" {

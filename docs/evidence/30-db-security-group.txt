@@ -1,0 +1,11 @@
+$ SG=$(terraform -chdir=environments/dev output -json security_group_ids | jq -r .db); APP=$(terraform -chdir=environments/dev output -json security_group_ids | jq -r .app); echo "SG DB = $SG ; SG App = $APP"; aws ec2 describe-security-group-rules --filters Name=group-id,Values=$SG --query 'SecurityGroupRules[].{Sortant:IsEgress,Proto:IpProtocol,De:FromPort,A:ToPort,Source:ReferencedGroupInfo.GroupId,CIDR:CidrIpv4}' --output table
+# 2026-12-01 00:05:32 CET — msi-Thin-15-B13UDX
+SG DB = sg-07da6dee1aed321c0 ; SG App = sg-008919406f66452c8
+----------------------------------------------------------------------
+|                     DescribeSecurityGroupRules                     |
++------+-------+-------+--------+----------+-------------------------+
+|   A  | CIDR  |  De   | Proto  | Sortant  |         Source          |
++------+-------+-------+--------+----------+-------------------------+
+|  5432|  None |  5432 |  tcp   |  False   |  sg-008919406f66452c8   |
++------+-------+-------+--------+----------+-------------------------+
+# exit code: 0

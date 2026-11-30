@@ -1,0 +1,52 @@
+$ aws s3api list-objects-v2 --bucket cloud5-tfstate-316951987069-us-east-1 --query 'Contents[].{Key:Key,Taille:Size,Modifie:LastModified}' --output table && aws s3api get-bucket-versioning --bucket cloud5-tfstate-316951987069-us-east-1 && aws s3api get-bucket-encryption --bucket cloud5-tfstate-316951987069-us-east-1 && aws s3api get-public-access-block --bucket cloud5-tfstate-316951987069-us-east-1 && aws s3api list-object-versions --bucket cloud5-tfstate-316951987069-us-east-1 --prefix dev/ --query 'Versions[].{Key:Key,Version:VersionId,Courante:IsLatest}' --output table
+# 2026-12-01 00:05:43 CET — msi-Thin-15-B13UDX
+------------------------------------------------------------------
+|                          ListObjectsV2                         |
++------------------------+-----------------------------+---------+
+|           Key          |           Modifie           | Taille  |
++------------------------+-----------------------------+---------+
+|  dev/terraform.tfstate |  2026-11-30T22:56:33+00:00  |  121570 |
++------------------------+-----------------------------+---------+
+{
+    "Status": "Enabled"
+}
+{
+    "ServerSideEncryptionConfiguration": {
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "aws:kms"
+                },
+                "BucketKeyEnabled": true,
+                "BlockedEncryptionTypes": {
+                    "EncryptionType": [
+                        "SSE-C"
+                    ]
+                }
+            }
+        ]
+    }
+}
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+----------------------------------------------------------------------------------
+|                               ListObjectVersions                               |
++----------+--------------------------------+------------------------------------+
+| Courante |              Key               |              Version               |
++----------+--------------------------------+------------------------------------+
+|  True    |  dev/terraform.tfstate         |  yisOQFMLcevy4kYSRtqpCJC5EdJccP6F  |
+|  False   |  dev/terraform.tfstate         |  5m08frBy14c6QV4bKULRrm7wviRFo_0P  |
+|  False   |  dev/terraform.tfstate         |  D40FbCOWarS6I6GS.kTx3mPnyu1TqVV2  |
+|  False   |  dev/terraform.tfstate         |  yZ5TTmxGmxVQQnjWSIli8U6QvkBNfKNZ  |
+|  False   |  dev/terraform.tfstate         |  YJg4SgRRPfZIGcCLWonwblSX7k5TBH1F  |
+|  False   |  dev/terraform.tfstate         |  VrJzyl5LsF1j2VcXuNjstGOWLaNkPfHy  |
+|  False   |  dev/terraform.tfstate.tflock  |  LTzL85rY3KUwNutQ4e0Y_8viR5yYbKPE  |
+|  False   |  dev/terraform.tfstate.tflock  |  eyRtgfjYCyzY0fFIQx24WCneZtuceRhT  |
++----------+--------------------------------+------------------------------------+
+# exit code: 0

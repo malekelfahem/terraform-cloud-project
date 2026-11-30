@@ -102,7 +102,7 @@ export AWS_REGION=us-east-1
 cd bootstrap
 terraform init
 terraform apply -var="aws_region=$AWS_REGION"              # compte standard (crée aussi l'OIDC)
-terraform apply -var="aws_region=$AWS_REGION" -var="enable_github_oidc=false"   # AWS Academy
+terraform apply -var="aws_region=$AWS_REGION" -var="enable_github_oidc=false" -var="bucket_creation_method=cli"   # AWS Academy
 terraform output
 cd ..
 ```
@@ -112,6 +112,7 @@ cd ..
 ```bash
 export TF_VAR_aws_region=$AWS_REGION
 export TF_VAR_existing_instance_profile_name=LabInstanceProfile   # AWS Academy uniquement
+export TF_VAR_s3_bucket_creation_method=cli                       # AWS Academy uniquement (SCP Object Lock)
 BUCKET=$(terraform -chdir=bootstrap output -raw state_bucket_name)
 
 cd environments/dev
@@ -175,6 +176,7 @@ Chaque module contient `main.tf`, `variables.tf` (typées, décrites, validées)
 | `db_multi_az` | false | false | **true** | RDS Multi-AZ |
 | `db_deletion_protection` / `alb_deletion_protection` | false | false | **true** | Protection contre la suppression |
 | `existing_instance_profile_name` | null | null | null | `LabInstanceProfile` sur AWS Academy |
+| `s3_bucket_creation_method` | terraform | terraform | terraform | `cli` sur AWS Academy (SCP Object Lock) |
 | `certificate_arn` | null | null | null | Certificat ACM pour HTTPS |
 
 Tags communs (`locals.common_tags` + `default_tags`) : `Project`, `Environment`, `Owner`, `ManagedBy = "Terraform"`.
@@ -242,7 +244,7 @@ Postes principaux : NAT Gateway, ALB, RDS. **Détruire dev/test dès la démonst
 Limites :
 
 - **HTTP seulement** : pas de domaine ni de certificat ACM ; le module supporte HTTPS (`certificate_arn`).
-- **AWS Academy** : région us-east-1/us-west-2, `LabInstanceProfile` au lieu du rôle moindre privilège,
+- **AWS Academy** : région us-east-1/us-west-2, `LabInstanceProfile` au lieu du rôle moindre privilège, buckets créés par l'AWS CLI (SCP Object Lock),
   pas d'OIDC (identifiants temporaires à renouveler toutes les ~4 h dans GitHub), pas d'AWS Budgets.
 - **GitHub gratuit + dépôt privé** : les *required reviewers* des environnements et la protection de
   branche nécessitent un dépôt public ou GitHub Pro/Team/Education.
@@ -257,6 +259,8 @@ Limites :
 | `NoCredentials` / `ExpiredToken` | Session AWS absente ou expirée (Learner Lab : 4 h) | Redémarrer le lab, recopier les identifiants ; GitHub : relancer `scripts/set-github-aws-secrets.sh` |
 | `Error acquiring the state lock` | Exécution concurrente ou interrompue | Attendre ; sinon `terraform force-unlock <ID>` après vérification |
 | `Backend initialization required` | `init` sans `-backend-config` | Relancer `terraform init -backend-config=bucket=… -backend-config=region=…` |
+| `reading S3 Bucket … object lock configuration: AccessDenied` | SCP AWS Academy | `bucket_creation_method = "cli"` (bootstrap) / `s3_bucket_creation_method = "cli"` (environnements) |
+| `iam:GetRole` refusé | AWS Academy | Corrigé : l'ARN de l'appelant est déduit sans appel IAM |
 | `AccessDenied` sur `iam:CreateRole` | AWS Academy | `existing_instance_profile_name = "LabInstanceProfile"` ; bootstrap avec `enable_github_oidc=false` |
 | `UnauthorizedOperation` / région refusée | Région non autorisée par le lab | `aws_region = "us-east-1"` |
 | Target Group `unhealthy` | `user_data` encore en cours, nginx absent, NAT indisponible | Attendre 2-3 min ; SSM Session Manager → `sudo cat /var/log/cloud-init-output.log` |

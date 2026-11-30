@@ -21,3 +21,5 @@
 | D17 | Bootstrap conservé après la destruction de dev/test | Coût < 0,01 $/mois ; conserve l'historique versionné des états (preuve « backend distant »). |
 | D18 | `desired_capacity` ignoré par Terraform après création (`ignore_changes`) | Permet le test manuel d'auto scaling et les décisions de la politique de scaling sans dérive signalée. |
 | D19 | Test de panne par `aws ec2 terminate-instances` (et non `stop`) | Cas le plus franc : l'instance disparaît, le health check ELB la retire et l'ASG la remplace. |
+| D20 | `bucket_creation_method` (`terraform` par défaut, `cli` sur AWS Academy) pour le bucket d'état et le bucket du projet | La SCP du Learner Lab rend la ressource `aws_s3_bucket` inutilisable (PROBLEMES P16) ; la sécurité du bucket reste entièrement décrite en Terraform. |
+| D21 | ARN de l'administrateur du bucket d'état déduit de l'identité STS, sans appel IAM | `iam:GetRole` interdit dans AWS Academy (PROBLEMES P15). |

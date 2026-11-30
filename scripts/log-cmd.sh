@@ -15,7 +15,7 @@ OUT="$ROOT/docs/evidence/${NAME}.txt"
 mkdir -p "$(dirname "$OUT")"
 
 mask() {
-  sed -E \
+  sed -u -E \
     -e 's/\x1b\[[0-9;]*[A-Za-z]//g' \
     -e 's/(AKIA|ASIA)[A-Z0-9]{16}/\1****************/g' \
     -e 's/("?(SecretAccessKey|SessionToken|secret_access_key|session_token|aws_secret_access_key|aws_session_token|password|Password)"?[[:space:]]*[:=][[:space:]]*"?)[^",[:space:]]{8,}/\1****/g' \

@@ -1,0 +1,16 @@
+$ terraform -chdir=environments/dev init -input=false -no-color -reconfigure -backend-config=bucket=cloud5-tfstate-316951987069-us-east-1 -backend-config=region=us-east-1
+# 2026-11-30 23:46:20 CET — msi-Thin-15-B13UDX
+Initializing the backend...
+
+Successfully configured the backend "s3"! Terraform will automatically
+use this backend unless the backend configuration changes.
+
+Initializing modules...
+
+Initializing provider plugins...
+- terraform.io/builtin/terraform is built in to Terraform
+- Reusing version 5.100.0 of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v5.100.0
+
+Terraform has been successfully initialized!
+# exit code: 0

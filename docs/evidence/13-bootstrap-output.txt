@@ -1,0 +1,6 @@
+$ terraform -chdir=bootstrap output -no-color
+# 2026-11-30 23:46:13 CET — msi-Thin-15-B13UDX
+aws_region = "us-east-1"
+backend_init_command = "terraform init -backend-config=\"bucket=cloud5-tfstate-316951987069-us-east-1\" -backend-config=\"region=us-east-1\""
+state_bucket_name = "cloud5-tfstate-316951987069-us-east-1"
+# exit code: 0

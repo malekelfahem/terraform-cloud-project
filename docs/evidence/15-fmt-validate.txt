@@ -1,0 +1,6 @@
+$ terraform fmt -check -recursive && echo 'fmt : aucune différence' && terraform -chdir=environments/dev validate -no-color
+# 2026-11-30 23:46:23 CET — msi-Thin-15-B13UDX
+fmt : aucune différence
+Success! The configuration is valid.
+
+# exit code: 0
