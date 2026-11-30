@@ -1,0 +1,5 @@
+$ terraform -chdir=bootstrap init -backend=false -input=false -no-color >/dev/null && terraform -chdir=bootstrap validate -no-color
+# 2026-11-30 22:47:04 CET — msi-Thin-15-B13UDX
+Success! The configuration is valid.
+
+# exit code: 0
