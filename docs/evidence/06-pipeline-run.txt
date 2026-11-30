@@ -1,0 +1,75 @@
+$ gh run view 46521860146 -R malekelfahem/terraform-cloud-project && echo 'URL : https://github.com/malekelfahem/terraform-cloud-project/actions/runs/46521860146' && echo && echo '--- extraits du journal ---' && gh run view 46521860146 -R malekelfahem/terraform-cloud-project --log | grep -E 'fmt -check|Success! The configuration|Plan non exécuté|OK : aucun secret|^.{0,60}Terraform v1' | cut -c1-200 | sed -n '1,40p'
+# 2026-11-30 22:58:40 CET — msi-Thin-15-B13UDX
+
+✓ feature/cicd Terraform malekelfahem/terraform-cloud-project#4 · 46521860146
+Triggered via pull_request about 2 minutes ago
+
+JOBS
+✓ Qualité : fmt, validate, secrets in 1m23s (ID 142212447090)
+✓ Plan (prod) in 24s (ID 142213306969)
+✓ Plan (test) in 23s (ID 142213307072)
+✓ Plan (dev) in 22s (ID 142213307114)
+- Apply (${{ inputs.environment }}) in 0s (ID 142213583650)
+
+ANNOTATIONS
+! Identifiants AWS ou TF_STATE_BUCKET absents/expirés : plan Terraform non exécuté (fmt/init/validate seulement).
+Plan (prod): .github#26
+
+! Identifiants AWS ou TF_STATE_BUCKET absents/expirés : plan Terraform non exécuté (fmt/init/validate seulement).
+Plan (test): .github#26
+
+! Identifiants AWS ou TF_STATE_BUCKET absents/expirés : plan Terraform non exécuté (fmt/init/validate seulement).
+Plan (dev): .github#26
+
+
+ARTIFACTS
+tfplan-test
+tfplan-dev
+tfplan-prod
+
+For more information about a job, try: gh run view --job=<job-id>
+View this run on GitHub: https://github.com/malekelfahem/terraform-cloud-project/actions/runs/46521860146
+URL : https://github.com/malekelfahem/terraform-cloud-project/actions/runs/46521860146
+
+--- extraits du journal ---
+Plan (prod)	terraform fmt -check	﻿2026-11-30T21:57:34.2294728Z ##[group]Run terraform fmt -check
+Plan (prod)	terraform fmt -check	2026-11-30T21:57:34.2295353Z terraform fmt -check
+Plan (prod)	terraform fmt -check	2026-11-30T21:57:34.2328845Z shell: /usr/bin/bash -e {0}
+Plan (prod)	terraform fmt -check	2026-11-30T21:57:34.2329117Z env:
+Plan (prod)	terraform fmt -check	2026-11-30T21:57:34.2329332Z   TF_VERSION: 1.17.2
+Plan (prod)	terraform fmt -check	2026-11-30T21:57:34.2329559Z   TF_IN_AUTOMATION: true
+Plan (prod)	terraform fmt -check	2026-11-30T21:57:34.2329798Z   TF_INPUT: false
+Plan (prod)	terraform fmt -check	2026-11-30T21:57:34.2330028Z   AWS_REGION: us-east-1
+Plan (prod)	terraform fmt -check	2026-11-30T21:57:34.2330276Z   TF_DIR: environments/prod
+Plan (prod)	terraform fmt -check	2026-11-30T21:57:34.2330527Z   HAS_OIDC: false
+Plan (prod)	terraform fmt -check	2026-11-30T21:57:34.2330726Z   HAS_KEYS: false
+Plan (prod)	terraform fmt -check	2026-11-30T21:57:34.2330922Z   TF_STATE_BUCKET: 
+Plan (prod)	terraform fmt -check	2026-11-30T21:57:34.2331142Z   INSTANCE_PROFILE_NAME: 
+Plan (prod)	terraform fmt -check	2026-11-30T21:57:34.2331388Z   TF_VAR_aws_region: us-east-1
+Plan (prod)	terraform fmt -check	2026-11-30T21:57:34.2331639Z ##[endgroup]
+Plan (prod)	terraform validate	2026-11-30T21:57:45.3212821Z Success! The configuration is valid.
+Plan (prod)	terraform plan	2026-11-30T21:57:45.3399659Z   echo "Plan non exécuté : configurer les identifiants AWS et TF_STATE_BUCKET (voir README)." > plan.txt
+Plan (prod)	terraform plan	2026-11-30T21:57:45.3405546Z   echo "**${SUMMARY:-Plan non exécuté}**"
+Plan (test)	terraform fmt -check	﻿2026-11-30T21:57:34.0505430Z ##[group]Run terraform fmt -check
+Plan (test)	terraform fmt -check	2026-11-30T21:57:34.0505679Z terraform fmt -check
+Plan (test)	terraform fmt -check	2026-11-30T21:57:34.0530897Z shell: /usr/bin/bash -e {0}
+Plan (test)	terraform fmt -check	2026-11-30T21:57:34.0531109Z env:
+Plan (test)	terraform fmt -check	2026-11-30T21:57:34.0531272Z   TF_VERSION: 1.17.2
+Plan (test)	terraform fmt -check	2026-11-30T21:57:34.0531458Z   TF_IN_AUTOMATION: true
+Plan (test)	terraform fmt -check	2026-11-30T21:57:34.0531647Z   TF_INPUT: false
+Plan (test)	terraform fmt -check	2026-11-30T21:57:34.0531914Z   AWS_REGION: us-east-1
+Plan (test)	terraform fmt -check	2026-11-30T21:57:34.0532143Z   TF_DIR: environments/test
+Plan (test)	terraform fmt -check	2026-11-30T21:57:34.0532331Z   HAS_OIDC: false
+Plan (test)	terraform fmt -check	2026-11-30T21:57:34.0532492Z   HAS_KEYS: false
+Plan (test)	terraform fmt -check	2026-11-30T21:57:34.0532653Z   TF_STATE_BUCKET: 
+Plan (test)	terraform fmt -check	2026-11-30T21:57:34.0532825Z   INSTANCE_PROFILE_NAME: 
+Plan (test)	terraform fmt -check	2026-11-30T21:57:34.0533015Z   TF_VAR_aws_region: us-east-1
+Plan (test)	terraform fmt -check	2026-11-30T21:57:34.0533212Z ##[endgroup]
+Plan (test)	terraform validate	2026-11-30T21:57:42.4991982Z Success! The configuration is valid.
+Plan (test)	terraform plan	2026-11-30T21:57:42.5122448Z   echo "Plan non exécuté : configurer les identifiants AWS et TF_STATE_BUCKET (voir README)." > plan.txt
+Plan (test)	terraform plan	2026-11-30T21:57:42.5127044Z   echo "**${SUMMARY:-Plan non exécuté}**"
+Plan (dev)	terraform fmt -check	﻿2026-11-30T21:57:32.9196745Z ##[group]Run terraform fmt -check
+Plan (dev)	terraform fmt -check	2026-11-30T21:57:32.9197702Z terraform fmt -check
+Plan (dev)	terraform fmt -check	2026-11-30T21:57:32.9221144Z shell: /usr/bin/bash -e {0}
+Plan (dev)	terraform fmt -check	2026-11-30T21:57:32.9221926Z env:
+# exit code: 0
