@@ -1,0 +1,11 @@
+$ aws elbv2 describe-target-health --target-group-arn arn:aws:elasticloadbalancing:us-east-1:316951987069:targetgroup/cloud5-dev-tg/4b2163580c1e1e22 --query 'TargetHealthDescriptions[].{Instance:Target.Id,Port:Target.Port,State:TargetHealth.State}' --output table
+# 2026-11-30 23:56:54 CET — msi-Thin-15-B13UDX
+--------------------------------------------
+|           DescribeTargetHealth           |
++----------------------+-------+-----------+
+|       Instance       | Port  |   State   |
++----------------------+-------+-----------+
+|  i-07c0e0b6fceeadac6 |  80   |  healthy  |
+|  i-09a6a20366a346dbe |  80   |  healthy  |
++----------------------+-------+-----------+
+# exit code: 0

@@ -1,0 +1,17 @@
+$ aws rds describe-db-instances --db-instance-identifier cloud5-dev-db --query 'DBInstances[0].{PubliclyAccessible:PubliclyAccessible,StorageEncrypted:StorageEncrypted,MultiAZ:MultiAZ,Engine:Engine,Version:EngineVersion,Class:DBInstanceClass,SubnetGroup:DBSubnetGroup.DBSubnetGroupName,Subnets:DBSubnetGroup.Subnets[].SubnetIdentifier,SecretManaged:MasterUserSecret.SecretStatus}' --output json
+# 2026-12-01 00:05:31 CET — msi-Thin-15-B13UDX
+{
+    "PubliclyAccessible": false,
+    "StorageEncrypted": true,
+    "MultiAZ": false,
+    "Engine": "postgres",
+    "Version": "16.13",
+    "Class": "db.t3.micro",
+    "SubnetGroup": "cloud5-dev-db-subnets",
+    "Subnets": [
+        "subnet-058ddd3859e037015",
+        "subnet-0d0d6a13d22761986"
+    ],
+    "SecretManaged": "active"
+}
+# exit code: 0

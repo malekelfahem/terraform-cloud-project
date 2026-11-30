@@ -1,0 +1,33 @@
+$ terraform -chdir=environments/dev output -no-color
+# 2026-11-30 23:56:33 CET — msi-Thin-15-B13UDX
+alb_dns_name = "cloud5-dev-alb-1956739886.us-east-1.elb.amazonaws.com"
+alb_url = "http://cloud5-dev-alb-1956739886.us-east-1.elb.amazonaws.com"
+app_subnet_ids = [
+  "subnet-0365ee08c58a284bd",
+  "subnet-07ef5d8606534d881",
+]
+assets_bucket = "cloud5-dev-assets-316951987069"
+autoscaling_group_name = "cloud5-dev-asg"
+availability_zones = tolist([
+  "us-east-1a",
+  "us-east-1b",
+])
+db_endpoint = "cloud5-dev-db.cdpwlzqvophe.us-east-1.rds.amazonaws.com:5432"
+db_instance_identifier = "cloud5-dev-db"
+db_master_secret_arn = "arn:aws:secretsmanager:us-east-1:316951987069:secret:rds!db-2a89291d-a873-4473-ba29-93b76c2f16ad-P7YBWI"
+db_subnet_ids = [
+  "subnet-058ddd3859e037015",
+  "subnet-0d0d6a13d22761986",
+]
+environment = "dev"
+nat_public_ips = [
+  "3.228.236.69",
+]
+security_group_ids = {
+  "alb" = "sg-032ae66748708ecbe"
+  "app" = "sg-008919406f66452c8"
+  "db" = "sg-07da6dee1aed321c0"
+}
+target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:316951987069:targetgroup/cloud5-dev-tg/4b2163580c1e1e22"
+vpc_id = "vpc-06c1a097ea634485a"
+# exit code: 0

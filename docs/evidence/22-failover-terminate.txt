@@ -1,0 +1,11 @@
+$ echo 'Instance arrêtée : i-07c0e0b6fceeadac6'; aws ec2 terminate-instances --instance-ids i-07c0e0b6fceeadac6 --query 'TerminatingInstances[].{Id:InstanceId,From:PreviousState.Name,To:CurrentState.Name}' --output table
+# 2026-11-30 23:57:32 CET — msi-Thin-15-B13UDX
+Instance arrêtée : i-07c0e0b6fceeadac6
+-----------------------------------------------------
+|                TerminateInstances                 |
++---------+-----------------------+-----------------+
+|  From   |          Id           |       To        |
++---------+-----------------------+-----------------+
+|  running|  i-07c0e0b6fceeadac6  |  shutting-down  |
++---------+-----------------------+-----------------+
+# exit code: 0

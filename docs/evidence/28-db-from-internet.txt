@@ -1,0 +1,8 @@
+$ echo "Résolution DNS de cloud5-dev-db.cdpwlzqvophe.us-east-1.rds.amazonaws.com :"; getent hosts cloud5-dev-db.cdpwlzqvophe.us-east-1.rds.amazonaws.com || true; echo; echo 'Tentative de connexion TCP 5432 depuis ce poste (Internet), délai 10 s :'; if timeout 10 bash -c '</dev/tcp/cloud5-dev-db.cdpwlzqvophe.us-east-1.rds.amazonaws.com/5432' 2>/dev/null; then echo 'CONNEXION ÉTABLIE (anomalie)'; exit 1; else echo 'ÉCHEC / TIMEOUT : base injoignable depuis Internet (attendu)'; fi
+# 2026-12-01 00:05:21 CET — msi-Thin-15-B13UDX
+Résolution DNS de cloud5-dev-db.cdpwlzqvophe.us-east-1.rds.amazonaws.com :
+10.20.21.133    cloud5-dev-db.cdpwlzqvophe.us-east-1.rds.amazonaws.com
+
+Tentative de connexion TCP 5432 depuis ce poste (Internet), délai 10 s :
+ÉCHEC / TIMEOUT : base injoignable depuis Internet (attendu)
+# exit code: 0

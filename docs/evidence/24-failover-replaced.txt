@@ -1,0 +1,29 @@
+$ aws autoscaling describe-scaling-activities --auto-scaling-group-name cloud5-dev-asg --max-items 4 --query 'Activities[].{Debut:StartTime,Statut:StatusCode,Description:Description}' --output table && aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names cloud5-dev-asg --query 'AutoScalingGroups[0].Instances[].{Instance:InstanceId,AZ:AvailabilityZone,State:LifecycleState,Health:HealthStatus}' --output table && aws elbv2 describe-target-health --target-group-arn arn:aws:elasticloadbalancing:us-east-1:316951987069:targetgroup/cloud5-dev-tg/4b2163580c1e1e22 --query 'TargetHealthDescriptions[].{Instance:Target.Id,State:TargetHealth.State}' --output table
+# 2026-12-01 00:00:55 CET — msi-Thin-15-B13UDX
+-----------------------------------------------------------------------------------------------------------------------
+|                                              DescribeScalingActivities                                              |
++-----------------------------------+-----------------------------------------------------+---------------------------+
+|               Debut               |                     Description                     |          Statut           |
++-----------------------------------+-----------------------------------------------------+---------------------------+
+|  2026-11-30T22:59:17.875000+00:00 |  Launching a new EC2 instance: i-0dbc6f70376d8d5f0  |  WaitingForInstanceWarmup |
+|  2026-11-30T22:59:15.994000+00:00 |  Terminating EC2 instance: i-07c0e0b6fceeadac6      |  Successful               |
+|  2026-11-30T22:47:15.462000+00:00 |  Launching a new EC2 instance: i-07c0e0b6fceeadac6  |  Successful               |
+|  2026-11-30T22:47:15.042000+00:00 |  Launching a new EC2 instance: i-09a6a20366a346dbe  |  Successful               |
++-----------------------------------+-----------------------------------------------------+---------------------------+
+---------------------------------------------------------------
+|                  DescribeAutoScalingGroups                  |
++------------+----------+-----------------------+-------------+
+|     AZ     | Health   |       Instance        |    State    |
++------------+----------+-----------------------+-------------+
+|  us-east-1a|  Healthy |  i-09a6a20366a346dbe  |  InService  |
+|  us-east-1b|  Healthy |  i-0dbc6f70376d8d5f0  |  InService  |
++------------+----------+-----------------------+-------------+
+------------------------------------
+|       DescribeTargetHealth       |
++----------------------+-----------+
+|       Instance       |   State   |
++----------------------+-----------+
+|  i-0dbc6f70376d8d5f0 |  healthy  |
+|  i-09a6a20366a346dbe |  healthy  |
++----------------------+-----------+
+# exit code: 0

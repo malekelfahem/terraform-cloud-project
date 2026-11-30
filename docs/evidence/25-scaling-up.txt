@@ -1,0 +1,11 @@
+$ aws autoscaling set-desired-capacity --auto-scaling-group-name cloud5-dev-asg --desired-capacity 3 && echo 'Capacité souhaitée : 3' && sleep 90 && aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names cloud5-dev-asg --query 'AutoScalingGroups[0].{Min:MinSize,Max:MaxSize,Desired:DesiredCapacity,Instances:length(Instances)}' --output table
+# 2026-12-01 00:01:30 CET — msi-Thin-15-B13UDX
+Capacité souhaitée : 3
+----------------------------------------
+|       DescribeAutoScalingGroups      |
++----------+-------------+------+------+
+|  Desired |  Instances  | Max  | Min  |
++----------+-------------+------+------+
+|  3       |  3          |  4   |  2   |
++----------+-------------+------+------+
+# exit code: 0

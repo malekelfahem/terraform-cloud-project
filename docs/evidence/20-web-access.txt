@@ -1,0 +1,25 @@
+$ curl -sS -i --max-time 10 http://cloud5-dev-alb-1956739886.us-east-1.elb.amazonaws.com/
+# 2026-11-30 23:56:55 CET — msi-Thin-15-B13UDX
+HTTP/1.1 200 OK
+Date: Mon, 30 Nov 2026 22:56:55 GMT
+Content-Type: text/html
+Content-Length: 461
+Connection: keep-alive
+Server: nginx/1.30.7
+Last-Modified: Mon, 30 Nov 2026 22:49:32 GMT
+ETag: "6b0dfd7c-1cd"
+Accept-Ranges: bytes
+
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Terraform Cloud Project</title></head>
+<body style="font-family:sans-serif;max-width:40rem;margin:3rem auto">
+<h1>Terraform Cloud Project</h1>
+<p>Projet : <b>cloud5</b> — Environnement : <b>dev</b></p>
+<p>Host: <b>ip-10-20-11-163.ec2.internal</b></p>
+<p>Instance ID: <b>i-09a6a20366a346dbe</b></p>
+<p>Availability Zone: <b>us-east-1a</b></p>
+<p>IP privée : 10.20.11.163</p>
+</body>
+</html>
+# exit code: 0
