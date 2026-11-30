@@ -46,6 +46,10 @@ module "security" {
 | `instance_profile_name` | Nom du profil d'instance à attacher au Launch Template. |
 | `instance_role_name` | Nom du rôle IAM créé (null si un profil existant est utilisé). |
 
+## Tests
+
+`terraform test` (fournisseur AWS simulé, sans identifiants) : voir `tests/`.
+
 ## Exigences
 
 | Nom | Version |

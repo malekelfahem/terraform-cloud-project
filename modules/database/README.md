@@ -53,6 +53,10 @@ module "database" {
 | `db_name` | Nom de la base applicative. |
 | `master_user_secret_arn` | ARN du secret Secrets Manager contenant le mot de passe administrateur (géré par AWS). |
 
+## Tests
+
+`terraform test` (fournisseur AWS simulé, sans identifiants) : voir `tests/`.
+
 ## Exigences
 
 | Nom | Version |

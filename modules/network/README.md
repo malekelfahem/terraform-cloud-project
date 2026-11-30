@@ -48,6 +48,10 @@ module "network" {
 | `db_subnet_ids` | IDs des sous-réseaux privés base de données (ordre des AZ). |
 | `nat_gateway_public_ips` | Adresses IP publiques de sortie (NAT) des instances privées. |
 
+## Tests
+
+`terraform test` (fournisseur AWS simulé, sans identifiants) : voir `tests/`.
+
 ## Exigences
 
 | Nom | Version |

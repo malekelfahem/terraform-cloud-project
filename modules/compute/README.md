@@ -59,6 +59,10 @@ module "compute" {
 | `launch_template_id` | ID du Launch Template. |
 | `ami_id` | AMI Amazon Linux 2023 utilisée. |
 
+## Tests
+
+`terraform test` (fournisseur AWS simulé, sans identifiants) : voir `tests/`.
+
 ## Exigences
 
 | Nom | Version |
