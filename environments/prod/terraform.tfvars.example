@@ -15,6 +15,7 @@ db_instance_class = "db.t3.micro"
 
 # AWS Academy Learner Lab (création de rôle IAM interdite) :
 # existing_instance_profile_name = "LabInstanceProfile"
+# s3_bucket_creation_method      = "cli"
 
 # HTTPS (nécessite un domaine et un certificat ACM validé) :
 # certificate_arn = "arn:aws:acm:us-east-1:123456789012:certificate/xxxx"

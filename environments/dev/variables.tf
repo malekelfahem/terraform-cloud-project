@@ -170,3 +170,14 @@ variable "existing_instance_profile_name" {
   type        = string
   default     = null
 }
+
+variable "s3_bucket_creation_method" {
+  description = "Création du bucket du projet : « terraform » (compte standard) ou « cli » (AWS Academy : la SCP bloque la lecture Object Lock de aws_s3_bucket)."
+  type        = string
+  default     = "terraform"
+
+  validation {
+    condition     = contains(["terraform", "cli"], var.s3_bucket_creation_method)
+    error_message = "s3_bucket_creation_method doit valoir terraform ou cli."
+  }
+}
