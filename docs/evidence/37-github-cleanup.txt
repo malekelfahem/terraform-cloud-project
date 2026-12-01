@@ -1,0 +1,14 @@
+$ echo 'Run de démonstration de la validation manuelle (non approuvé) :'; gh run view 46534540626 -R malekelfahem/terraform-cloud-project --json status,conclusion,event,displayTitle --jq '"statut=\(.status) conclusion=\(.conclusion) event=\(.event)"'; echo; echo 'Secrets AWS temporaires restants dans le dépôt (attendu : aucun) :'; n=$(gh secret list -R malekelfahem/terraform-cloud-project | wc -l); echo "$n secret(s)"; echo; echo 'Variables (non sensibles) conservées :'; gh variable list -R malekelfahem/terraform-cloud-project
+# 2026-12-01 10:27:50 CET — msi-Thin-15-B13UDX
+Run de démonstration de la validation manuelle (non approuvé) :
+statut=completed conclusion=cancelled event=workflow_dispatch
+
+Secrets AWS temporaires restants dans le dépôt (attendu : aucun) :
+0 secret(s)
+
+Variables (non sensibles) conservées :
+AWS_REGION	us-east-1	2026-11-30T22:51:06Z
+INSTANCE_PROFILE_NAME	LabInstanceProfile	2026-11-30T22:51:08Z
+S3_BUCKET_CREATION_METHOD	cli	2026-11-30T22:51:09Z
+TF_STATE_BUCKET	cloud5-tfstate-316951987069-us-east-1	2026-11-30T22:51:07Z
+# exit code: 0

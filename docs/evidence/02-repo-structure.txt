@@ -1,0 +1,29 @@
+$ echo "Fichiers versionnés par dossier :"; git ls-files | awk -F/ "{d=(NF>1)?\$1\"/\":\$0; c[d]++} END{for(k in c) printf \"  %-22s %3d\n\", k, c[k]}" | sort; echo; echo "Exemple : un module et un environnement"; git ls-files -- modules/network environments/dev
+# 2026-12-01 10:50:10 CET — msi-Thin-15-B13UDX
+Fichiers versionnés par dossier :
+  bootstrap/               8
+  docs/                   54
+  environments/           22
+  .github/                 1
+  .gitignore               1
+  LICENSE                  1
+  modules/                38
+  README.md                1
+  scripts/                 6
+
+Exemple : un module et un environnement
+environments/dev/.terraform.lock.hcl
+environments/dev/backend.tf
+environments/dev/main.tf
+environments/dev/outputs.tf
+environments/dev/terraform.tfvars.example
+environments/dev/tests/platform.tftest.hcl
+environments/dev/variables.tf
+environments/dev/versions.tf
+modules/network/README.md
+modules/network/main.tf
+modules/network/outputs.tf
+modules/network/tests/network.tftest.hcl
+modules/network/variables.tf
+modules/network/versions.tf
+# exit code: 0

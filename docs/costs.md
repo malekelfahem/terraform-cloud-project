@@ -43,5 +43,9 @@ Security Groups, rôles IAM, Launch Template, Auto Scaling Group, Target Group, 
 
 ## Coût réel observé
 
-Le Learner Lab n'expose pas Cost Explorer ; le crédit consommé est visible sur la page du lab
-(« Used $x of $y »). À compléter après la démonstration : _voir `docs/tests-results.md`_.
+- dev a existé du 30/11/2026 à 23:46 (début de l'apply) au 01/12/2026 à 10:43 (fin du destroy), soit ≈ 11 h.
+  Le déploiement et les tests n'ont pris que ≈ 25 min : la session du lab a expiré avant la destruction (PROBLEMES P20).
+- Estimation haute : 11 h × 0,13 $/h ≈ **1,4 $**, avec les prix publics us-east-1 et tous les postes facturés en continu.
+- test et prod n'ont jamais été appliqués : 0 $. Le bucket d'état conservé coûte moins de 0,01 $/mois.
+- Le Learner Lab n'expose pas Cost Explorer. Le crédit réellement consommé s'affiche sur la page du lab
+  (« Used $x of $y »), avec quelques heures de décalage.

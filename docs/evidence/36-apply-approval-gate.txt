@@ -1,0 +1,23 @@
+$ echo 'Déclenchement : gh workflow run terraform.yml --ref main -f environment=test -f action=apply'; echo; gh run view 46534540626 -R malekelfahem/terraform-cloud-project | sed -n '1,10p'; echo; echo 'Statut du run :' $(gh api repos/malekelfahem/terraform-cloud-project/actions/runs/46534540626 -q .status); gh api repos/malekelfahem/terraform-cloud-project/actions/runs/46534540626/pending_deployments -q '.[] | "Déploiement en attente : environnement=\(.environment.name), reviewers requis=\([.reviewers[].reviewer.login]|join(","))"'; echo; echo 'Règles de protection des environnements :'; for e in dev test prod; do gh api repos/malekelfahem/terraform-cloud-project/environments/$e -q '"  \(.name) : \([.protection_rules[].type]|join(", "))"'; done
+# 2026-12-01 00:15:18 CET — msi-Thin-15-B13UDX
+Déclenchement : gh workflow run terraform.yml --ref main -f environment=test -f action=apply
+
+
+* main Terraform · 46534540626
+Triggered via workflow_dispatch about 2 minutes ago
+
+JOBS
+✓ Qualité : fmt, validate, test, secrets in 1m18s (ID 142256908037)
+✓ Plan (test) in 29s (ID 142257632875)
+* Apply (test) (ID 142258001294)
+
+ARTIFACTS
+
+Statut du run : waiting
+Déploiement en attente : environnement=test, reviewers requis=malekelfahem
+
+Règles de protection des environnements :
+  dev : 
+  test : required_reviewers
+  prod : required_reviewers, branch_policy
+# exit code: 0

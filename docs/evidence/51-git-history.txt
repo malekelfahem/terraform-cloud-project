@@ -1,0 +1,23 @@
+$ git log --oneline --first-parent origin/main | head -12; echo; gh pr list -R malekelfahem/terraform-cloud-project --state all --limit 12
+# 2026-12-01 10:50:10 CET — msi-Thin-15-B13UDX
+c880e8e Merge pull request #8 from malekelfahem/feature/aws-academy-compat
+f9462ed Merge pull request #7 from malekelfahem/chore/final-checks
+91c93c3 Merge pull request #6 from malekelfahem/feature/tests-hardening
+0e7b9f2 Merge pull request #5 from malekelfahem/feature/docs
+5173d37 Merge pull request #4 from malekelfahem/feature/cicd
+419d985 Merge pull request #3 from malekelfahem/feature/environments
+c04859a Merge pull request #2 from malekelfahem/feature/bootstrap
+28132b9 Merge pull request #1 from malekelfahem/feature/modules
+e8f69b2 chore: retire la preuve d'identité AWS (identifiants absents)
+952b60e chore: initialise le dépôt (arborescence, .gitignore, licence MIT, script de preuves)
+
+9	docs: résultats finaux, nettoyage GitHub et destruction de dev	docs/final-results	OPEN	2026-12-01T09:32:42Z
+8	fix: compatibilité AWS Academy (SCP S3, IAM) + preuves du déploiement dev	feature/aws-academy-compat	MERGED	2026-11-30T23:06:29Z
+7	chore: vérification finale et preuves	chore/final-checks	MERGED	2026-11-30T22:07:32Z
+6	test: tests Terraform hors ligne et corrections de revue	feature/tests-hardening	MERGED	2026-11-30T22:03:52Z
+5	docs: documentation complète et scripts de démonstration	feature/docs	MERGED	2026-11-30T21:59:40Z
+4	ci: pipeline GitHub Actions Terraform	feature/cicd	MERGED	2026-11-30T21:52:53Z
+3	feat(env): environnements dev, test et prod	feature/environments	MERGED	2026-11-30T21:51:28Z
+2	feat(bootstrap): backend S3 et identité GitHub OIDC	feature/bootstrap	MERGED	2026-11-30T21:51:16Z
+1	feat: modules Terraform (network, security, load-balancer, compute, database, storage)	feature/modules	MERGED	2026-11-30T21:45:52Z
+# exit code: 0

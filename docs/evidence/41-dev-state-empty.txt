@@ -1,0 +1,4 @@
+$ echo "Ressources restantes dans l'état dev : $(terraform -chdir=environments/dev state list | wc -l)"
+# 2026-12-01 10:43:11 CET — msi-Thin-15-B13UDX
+Ressources restantes dans l'état dev : 0
+# exit code: 0

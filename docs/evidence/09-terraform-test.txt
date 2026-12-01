@@ -1,5 +1,6 @@
-$ for d in modules/network modules/security modules/load-balancer modules/compute modules/database modules/storage environments/dev; do echo "== $d"; terraform -chdir=$d init -backend=false -input=false -no-color >/dev/null && terraform -chdir=$d test -no-color || exit 1; echo; done
-# 2026-11-30 23:02:59 CET — msi-Thin-15-B13UDX
+$ export AWS_SHARED_CREDENTIALS_FILE=/dev/null AWS_CONFIG_FILE=/dev/null; unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_PROFILE; echo "Tests exécutés SANS identifiants AWS (fournisseur simulé), répertoire de travail Terraform vierge"; t=0; for d in modules/network modules/security modules/load-balancer modules/compute modules/database modules/storage environments/dev; do echo "== $d"; export TF_DATA_DIR=$(mktemp -d); terraform -chdir=$d init -backend=false -input=false -no-color >/dev/null || exit 1; out=$(terraform -chdir=$d test -no-color) || { echo "$out"; exit 1; }; echo "$out"; rm -rf "$TF_DATA_DIR"; n=$(echo "$out" | sed -nE "s/^Success! ([0-9]+) passed.*/\1/p"); t=$((t+n)); echo; done; echo "TOTAL : $t tests réussis, 0 échec"
+# 2026-12-01 10:29:33 CET — msi-Thin-15-B13UDX
+Tests exécutés SANS identifiants AWS (fournisseur simulé), répertoire de travail Terraform vierge
 == modules/network
 tests/network.tftest.hcl... in progress
   run "nat_unique_dev"... pass
@@ -55,10 +56,12 @@ Success! 3 passed, 0 failed.
 tests/storage.tftest.hcl... in progress
   run "bucket_securise"... pass
   run "refus_transition_trop_courte"... pass
+  run "mode_cli_aws_academy"... pass
+  run "refus_methode_inconnue"... pass
 tests/storage.tftest.hcl... tearing down
 tests/storage.tftest.hcl... pass
 
-Success! 2 passed, 0 failed.
+Success! 4 passed, 0 failed.
 
 == environments/dev
 tests/platform.tftest.hcl... in progress
@@ -73,4 +76,5 @@ tests/platform.tftest.hcl... pass
 
 Success! 6 passed, 0 failed.
 
+TOTAL : 26 tests réussis, 0 échec
 # exit code: 0
