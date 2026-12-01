@@ -125,7 +125,7 @@ Détail : `tests-results.md`.
 
 | Fichiers | Contenu |
 |---|---|
-| `01` → `09` | Versions, `validate`, `fmt`, pipeline qualité, hygiène Git, 26 tests hors ligne |
+| `01` → `09` | Versions, structure du dépôt, `validate`, `fmt`, pipeline qualité, hygiène Git, 26 tests hors ligne |
 | `10` → `13` | Identité AWS, bootstrap (init, apply, outputs) |
 | `14` → `18` | dev : init, fmt/validate, plan, apply, outputs |
 | `19` → `21` | Cibles saines, accès web, répartition |
@@ -136,4 +136,4 @@ Détail : `tests-results.md`.
 | `33` → `34` | Plans test et prod, plan dev sans dérive |
 | `35` → `37` | Pipeline avec plan réel, validation manuelle, nettoyage GitHub |
 | `39` → `42` | Nouvelle session, destroy dev, état vide, audit |
-| `50` | Vérification finale (fmt, validate, fichiers interdits, clés) |
+| `50` → `51` | Vérification finale (fmt, validate, fichiers interdits, clés), historique Git et Pull Requests |
