@@ -5,9 +5,24 @@ les afficher avec `cat` et les capturer, ou les insérer tels quels dans le rapp
 
 ## Quand ?
 
-Pendant que **dev tourne**, c'est-à-dire juste après `scripts/run-dev-demo.sh` (étapes `deploy` à
-`dbsec`) et **avant** `scripts/destroy-and-audit.sh`. Prévoir ~20 minutes (coût ≈ 0,05 $).
-Si dev est déjà détruit : `scripts/run-dev-demo.sh init plan deploy web` (≈ 15 min), captures, destroy.
+dev a été détruit après les tests pour éviter les coûts. Pour les captures **console** (C1 à C11 et C12),
+il faut le recréer pendant une session du lab, soit ≈ 15 min d'attente et ≈ 0,05 $ :
+
+```bash
+cd ~/Bureau/teraform/terraform-cloud-project
+export AWS_REGION=us-east-1 INSTANCE_PROFILE_NAME=LabInstanceProfile
+scripts/run-dev-demo.sh init plan deploy web     # recrée dev (le backend existe déjà)
+# … captures C1 à C12 …
+scripts/destroy-and-audit.sh                      # OBLIGATOIRE ensuite
+```
+
+Les captures **GitHub** (C14 à C16) ne demandent ni AWS ni dev :
+- C14-C15 : PR #8 (https://github.com/malekelfahem/terraform-cloud-project/pull/8), onglet *Checks* et commentaires « Terraform plan ».
+- C16 : *Settings → Environments*. Pour l'écran « Review deployments / Waiting », lancer
+  `gh workflow run terraform.yml -f environment=test -f action=apply`, faire la capture **sans approuver**,
+  puis annuler avec `gh run cancel <id>`. Sans identifiants AWS, rien ne peut être déployé.
+
+Les captures **terminal** (C13, C17) se font à partir des journaux `docs/evidence/`.
 
 Console : se connecter via le Learner Lab (bouton **AWS** quand le voyant est vert), région **us-east-1**.
 

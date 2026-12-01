@@ -1,5 +1,5 @@
-$ echo "== fmt"; terraform fmt -check -recursive && echo "aucune différence"; echo; echo "== validate"; for d in bootstrap modules/* environments/*; do printf "%-28s " $d; terraform -chdir=$d validate -no-color | head -1; done; echo; echo "== fichiers interdits suivis"; git ls-files | grep -E "tfstate|\.terraform/|tfvars$" || echo "aucun"; echo; echo "== clés AWS"; git grep -nE "(AKIA|ASIA)[A-Z0-9]{16}" || echo "aucune"; echo; echo "== git status (main)"; git status --short --branch
-# 2026-11-30 23:07:02 CET — msi-Thin-15-B13UDX
+$ echo "== fmt"; terraform fmt -check -recursive && echo "aucune différence"; echo; echo "== validate"; for d in bootstrap modules/* environments/*; do printf "%-28s " $d; terraform -chdir=$d validate -no-color | head -1; done; echo; echo "== fichiers interdits suivis"; git ls-files | grep -E "tfstate|\.terraform/|tfvars$" || echo "aucun"; echo; echo "== clés AWS (suivis + non suivis)"; git grep --untracked -nE "(AKIA|ASIA)[A-Z0-9]{16}" || echo "aucune"; echo; echo "== valeurs de secret ou de mot de passe en clair"; git grep --untracked -nEi "(aws_secret_access_key|aws_session_token)\s*=\s*[A-Za-z0-9/+]{20,}|password\s*=\s*\"[^\"$]+\"" || echo "aucune"; echo; echo "== git status"; git status --short --branch
+# 2026-12-01 10:32:13 CET — msi-Thin-15-B13UDX
 == fmt
 aucune différence
 
@@ -18,11 +18,24 @@ environments/test            Success! The configuration is valid.
 == fichiers interdits suivis
 aucun
 
-== clés AWS
+== clés AWS (suivis + non suivis)
 aucune
 
-== git status (main)
-## chore/final-checks
- M docs/evidence/06-pipeline-run.txt
-?? docs/evidence/50-final-checks.txt
+== valeurs de secret ou de mot de passe en clair
+aucune
+
+== git status
+## docs/final-results
+ M README.md
+ M docs/CAPTURES_A_FAIRE.md
+ M docs/COMMANDES.md
+ M docs/DECISIONS.md
+ M docs/PROBLEMES.md
+ M docs/QUESTIONS.md
+ M docs/RESUME_POUR_RAPPORT.md
+ M docs/evidence/09-terraform-test.txt
+ M docs/evidence/50-final-checks.txt
+ M docs/tests-results.md
+?? docs/evidence/36-apply-approval-gate.txt
+?? docs/evidence/37-github-cleanup.txt
 # exit code: 0

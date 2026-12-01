@@ -4,7 +4,7 @@
 # 1. Vérifier l'identité AWS utilisée (aucun secret affiché)
 aws sts get-caller-identity
 
-# 2. Créer le backend distant (une fois) — AWS Academy : ajouter -var="enable_github_oidc=false"
+# 2. Créer le backend distant (une fois) — AWS Academy : ajouter -var="enable_github_oidc=false" -var="bucket_creation_method=cli"
 terraform -chdir=bootstrap init && terraform -chdir=bootstrap apply -var="aws_region=us-east-1"
 
 # 3. Initialiser un environnement sur le backend S3 (état séparé dev/test/prod)
@@ -31,6 +31,9 @@ gh workflow run terraform.yml -f environment=dev -f action=plan
 # 10. Destruction et audit des coûts
 terraform -chdir=environments/dev destroy && scripts/audit-cleanup.sh
 ```
+
+AWS Academy : exporter d'abord `AWS_REGION=us-east-1 INSTANCE_PROFILE_NAME=LabInstanceProfile`. Les scripts en déduisent
+`TF_VAR_existing_instance_profile_name` et `TF_VAR_s3_bucket_creation_method=cli`.
 
 Raccourcis : `scripts/run-dev-demo.sh` (démonstration complète avec preuves) et
 `scripts/destroy-and-audit.sh` (destruction + audit).

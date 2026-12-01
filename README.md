@@ -200,7 +200,7 @@ Fichier : [.github/workflows/terraform.yml](.github/workflows/terraform.yml).
 | Push sur `main` | `quality` → `plan` des trois environnements |
 | **Manuel** (`workflow_dispatch` : environnement + `plan`/`apply`) | `quality` → `plan` (environnement choisi) → `apply` du plan exact dans le GitHub Environment |
 
-Le job qualité exécute aussi les 24 tests `terraform test` (fournisseur simulé).
+Le job qualité exécute aussi les 26 tests `terraform test` (fournisseur simulé).
 
 Étapes : checkout → setup-terraform → authentification AWS (OIDC ou secrets temporaires) →
 `terraform fmt -check -recursive` → `init -input=false` → `validate` → `plan -input=false -out=tfplan`
@@ -222,7 +222,7 @@ Configuration du dépôt : `scripts/set-github-aws-secrets.sh` (variables `TF_ST
 
 | Test | Procédure | Preuve |
 |---|---|---|
-| Tests unitaires hors ligne | `terraform -chdir=modules/<m> test` et `terraform -chdir=environments/dev test` (fournisseur AWS simulé, 24 tests) | `09-*` |
+| Tests unitaires hors ligne | `terraform -chdir=modules/<m> test` et `terraform -chdir=environments/dev test` (fournisseur AWS simulé, 26 tests) | `09-*` |
 | Format | `terraform fmt -check -recursive` | `docs/evidence/05-*`, `15-*` |
 | Validation | `terraform validate` | `03-*`, `05-*` |
 | Plan | `terraform plan` (dev, test, prod) | `16-*`, `33-*` |
@@ -246,8 +246,7 @@ Limites :
 - **HTTP seulement** : pas de domaine ni de certificat ACM ; le module supporte HTTPS (`certificate_arn`).
 - **AWS Academy** : région us-east-1/us-west-2, `LabInstanceProfile` au lieu du rôle moindre privilège, buckets créés par l'AWS CLI (SCP Object Lock),
   pas d'OIDC (identifiants temporaires à renouveler toutes les ~4 h dans GitHub), pas d'AWS Budgets.
-- **GitHub gratuit + dépôt privé** : les *required reviewers* des environnements et la protection de
-  branche nécessitent un dépôt public ou GitHub Pro/Team/Education.
+- **GitHub gratuit** : les *required reviewers* et la protection de `main` exigent un dépôt public (choix retenu, D22) ou GitHub Pro/Team/Education.
 - dev/test : NAT unique et RDS Single-AZ (point de panne unique accepté pour le coût).
 - État du `bootstrap/` local (non sensible, réimportable).
 - Pas de WAF, ni de CloudFront, ni de surveillance applicative avancée (hors périmètre).

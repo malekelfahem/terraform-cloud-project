@@ -3,6 +3,9 @@
 > Mise à jour 2026-11-30 23:55 : **Q1, Q2, Q3 résolues** (identifiants du lab configurés par toi dans
 > `~/.aws/credentials`, dépôt rendu public avec ton accord, reviewers test/prod et protection de `main`
 > activés, identifiants temporaires enregistrés dans les secrets GitHub avec ton accord).
+>
+> Mise à jour 2026-12-01 : démonstration dev terminée. Secrets GitHub temporaires **supprimés**.
+> Seule action restante de ta part : les captures console (Q4).
 
 ## Q1 — ✅ RÉSOLU : accès AWS (AWS Academy Learner Lab)
 
@@ -55,8 +58,9 @@ Livrable « dépôt accessible à l'encadrant » : `gh api -X PATCH repos/<dép�
 ## Q4 — Captures console
 
 Je ne peux pas faire de captures de la console AWS. La liste exacte et le moment où les prendre sont
-dans `docs/CAPTURES_A_FAIRE.md`. Si dev a déjà été détruit : `scripts/run-dev-demo.sh init plan deploy web`
-(≈ 15 min), captures, puis `scripts/destroy-and-audit.sh`.
+dans `docs/CAPTURES_A_FAIRE.md`. dev a été détruit après les tests. Pour le recréer le temps des captures (≈ 15 min, ≈ 0,05 $) :
+`export AWS_REGION=us-east-1 INSTANCE_PROFILE_NAME=LabInstanceProfile; scripts/run-dev-demo.sh init plan deploy web`,
+puis captures, puis `scripts/destroy-and-audit.sh`.
 
 ## Q5 — Région
 
