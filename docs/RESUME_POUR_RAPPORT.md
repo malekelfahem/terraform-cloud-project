@@ -91,7 +91,8 @@ Détail : `tests-results.md`.
 - `scripts/destroy-and-audit.sh` détruit dev (`evidence/40-dev-destroy.txt`), vérifie que l'état est vide (`41-dev-state-empty.txt`), puis audite le compte (`42-audit-cleanup.txt`) : NAT, EIP, ALB, EC2, ASG, RDS, snapshots, volumes, VPC, secrets `rds!` et buckets `Project=cloud5`.
 - test et prod n'ont jamais été appliqués et n'ont donc aucun état.
 - Seul le bucket d'état est conservé (< 0,01 $/mois, D17) : il garde l'historique versionné des états.
-- La session du lab avait expiré avant la destruction (P20) ; celle-ci a été faite à la session suivante.
+- Résultat : `Destroy complete! Resources: 49 destroyed.` le 01/12/2026 à 10:43, et l'audit conclut « aucune ressource facturable restante ».
+- La session du lab avait expiré avant la destruction (P20) ; celle-ci a donc été faite à la session suivante.
 
 ## Décisions marquantes (détail : `DECISIONS.md`)
 

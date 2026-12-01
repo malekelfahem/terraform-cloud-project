@@ -1,0 +1,1671 @@
+$ terraform -chdir=environments/dev destroy -auto-approve -input=false -no-color
+# 2026-12-01 10:41:04 CET — msi-Thin-15-B13UDX
+module.storage.data.aws_caller_identity.current: Reading...
+module.storage.data.aws_elb_service_account.current: Reading...
+data.aws_availability_zones.available: Reading...
+module.compute.data.aws_ssm_parameter.ami: Reading...
+module.storage.data.aws_region.current: Reading...
+module.storage.data.aws_partition.current: Reading...
+data.aws_caller_identity.current: Reading...
+module.security.data.aws_iam_policy_document.ec2_assume: Reading...
+module.storage.data.aws_elb_service_account.current: Read complete after 0s [id=127311923021]
+module.database.aws_db_parameter_group.this: Refreshing state... [id=cloud5-dev-pg16]
+module.storage.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.security.data.aws_iam_policy_document.ec2_assume: Read complete after 0s [id=2851119427]
+module.storage.data.aws_partition.current: Read complete after 0s [id=aws]
+module.storage.data.aws_caller_identity.current: Read complete after 0s [id=316951987069]
+data.aws_caller_identity.current: Read complete after 0s [id=316951987069]
+module.storage.terraform_data.bucket[0]: Refreshing state... [id=f83abe1c-160d-f3a2-c943-d75eaf6e3faf]
+module.storage.aws_s3_bucket_versioning.this: Refreshing state... [id=cloud5-dev-assets-316951987069]
+module.storage.aws_s3_bucket_ownership_controls.this: Refreshing state... [id=cloud5-dev-assets-316951987069]
+module.storage.aws_s3_bucket_public_access_block.this: Refreshing state... [id=cloud5-dev-assets-316951987069]
+module.storage.aws_s3_bucket_server_side_encryption_configuration.this: Refreshing state... [id=cloud5-dev-assets-316951987069]
+module.security.data.aws_iam_policy_document.s3_project: Reading...
+module.storage.data.aws_iam_policy_document.bucket: Reading...
+module.security.data.aws_iam_policy_document.s3_project: Read complete after 0s [id=1144173289]
+module.storage.data.aws_iam_policy_document.bucket: Read complete after 0s [id=1854114883]
+module.compute.data.aws_ssm_parameter.ami: Read complete after 1s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+data.aws_availability_zones.available: Read complete after 1s [id=us-east-1]
+module.network.aws_vpc.this: Refreshing state... [id=vpc-06c1a097ea634485a]
+module.storage.aws_s3_bucket_policy.this: Refreshing state... [id=cloud5-dev-assets-316951987069]
+module.storage.aws_s3_bucket_lifecycle_configuration.this: Refreshing state... [id=cloud5-dev-assets-316951987069]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-0666d6667d72e2625]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-070a769bb64cb75c8]
+module.network.aws_route_table.db: Refreshing state... [id=rtb-0e24313e5f1c0f74d]
+module.network.aws_route_table.app["us-east-1a"]: Refreshing state... [id=rtb-081c25957835e06ff]
+module.network.aws_route_table.app["us-east-1b"]: Refreshing state... [id=rtb-09d7e8edfe25e2c96]
+module.network.aws_subnet.app["us-east-1b"]: Refreshing state... [id=subnet-07ef5d8606534d881]
+module.network.aws_subnet.app["us-east-1a"]: Refreshing state... [id=subnet-0365ee08c58a284bd]
+module.network.aws_subnet.db["us-east-1a"]: Refreshing state... [id=subnet-058ddd3859e037015]
+module.network.aws_subnet.db["us-east-1b"]: Refreshing state... [id=subnet-0d0d6a13d22761986]
+module.network.aws_subnet.public["us-east-1a"]: Refreshing state... [id=subnet-0f50723e101ea0109]
+module.network.aws_subnet.public["us-east-1b"]: Refreshing state... [id=subnet-06b06798b3f33e63d]
+module.security.aws_security_group.alb: Refreshing state... [id=sg-032ae66748708ecbe]
+module.security.aws_security_group.db: Refreshing state... [id=sg-07da6dee1aed321c0]
+module.security.aws_security_group.app: Refreshing state... [id=sg-008919406f66452c8]
+module.load_balancer.aws_lb_target_group.app: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:316951987069:targetgroup/cloud5-dev-tg/4b2163580c1e1e22]
+module.network.aws_route.public_internet: Refreshing state... [id=r-rtb-0666d6667d72e26251080289494]
+module.network.aws_eip.nat["us-east-1a"]: Refreshing state... [id=eipalloc-0a35d30900b5d93d7]
+module.network.aws_route_table_association.app["us-east-1b"]: Refreshing state... [id=rtbassoc-03a9613be062fc026]
+module.network.aws_route_table_association.app["us-east-1a"]: Refreshing state... [id=rtbassoc-0e93c07de7656e719]
+module.network.aws_route_table_association.db["us-east-1b"]: Refreshing state... [id=rtbassoc-00ab8571c14a44098]
+module.network.aws_route_table_association.db["us-east-1a"]: Refreshing state... [id=rtbassoc-0acb348e8f770740e]
+module.network.aws_route_table_association.public["us-east-1b"]: Refreshing state... [id=rtbassoc-074f9c81bc683023c]
+module.network.aws_route_table_association.public["us-east-1a"]: Refreshing state... [id=rtbassoc-0612268f6ba75363a]
+module.security.aws_vpc_security_group_egress_rule.app_to_db: Refreshing state... [id=sgr-099b31786419be0c7]
+module.security.aws_vpc_security_group_ingress_rule.db_from_app: Refreshing state... [id=sgr-0898144444464db40]
+module.security.aws_vpc_security_group_egress_rule.app_outbound["http"]: Refreshing state... [id=sgr-0fc99a25d7da4c1b6]
+module.security.aws_vpc_security_group_egress_rule.app_outbound["https"]: Refreshing state... [id=sgr-0cc96aa078684585f]
+module.database.aws_db_subnet_group.this: Refreshing state... [id=cloud5-dev-db-subnets]
+module.security.aws_vpc_security_group_egress_rule.alb_to_app: Refreshing state... [id=sgr-0e6e2051f767cb205]
+module.security.aws_vpc_security_group_ingress_rule.app_from_alb: Refreshing state... [id=sgr-077347a0572541826]
+module.security.aws_vpc_security_group_ingress_rule.alb_web["http-0.0.0.0/0"]: Refreshing state... [id=sgr-00e2c92f09bde5f76]
+module.compute.aws_launch_template.app: Refreshing state... [id=lt-0231b68a039652508]
+module.load_balancer.aws_lb.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:316951987069:loadbalancer/app/cloud5-dev-alb/6f14599110b4268b]
+module.network.aws_nat_gateway.this["us-east-1a"]: Refreshing state... [id=nat-09d8bbffaac1a959b]
+module.network.aws_route.app_nat["us-east-1b"]: Refreshing state... [id=r-rtb-09d7e8edfe25e2c961080289494]
+module.network.aws_route.app_nat["us-east-1a"]: Refreshing state... [id=r-rtb-081c25957835e06ff1080289494]
+module.database.aws_db_instance.this: Refreshing state... [id=db-ZCNERGHNYUAOQE4ASENFPOQMVY]
+module.compute.aws_autoscaling_group.app: Refreshing state... [id=cloud5-dev-asg]
+module.load_balancer.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:316951987069:listener/app/cloud5-dev-alb/6f14599110b4268b/ca98fdbdd68fe347]
+module.compute.aws_autoscaling_policy.cpu_target: Refreshing state... [id=cloud5-dev-cpu-target]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # module.compute.aws_autoscaling_group.app will be destroyed
+  - resource "aws_autoscaling_group" "app" {
+      - arn                              = "arn:aws:autoscaling:us-east-1:316951987069:autoScalingGroup:d13afaf8-23a0-45dd-9cd5-235260f9c985:autoScalingGroupName/cloud5-dev-asg" -> null
+      - availability_zones               = [
+          - "us-east-1a",
+          - "us-east-1b",
+        ] -> null
+      - capacity_rebalance               = false -> null
+      - default_cooldown                 = 300 -> null
+      - default_instance_warmup          = 120 -> null
+      - desired_capacity                 = 2 -> null
+      - enabled_metrics                  = [
+          - "GroupDesiredCapacity",
+          - "GroupInServiceInstances",
+          - "GroupMaxSize",
+          - "GroupMinSize",
+          - "GroupTotalInstances",
+        ] -> null
+      - force_delete                     = false -> null
+      - force_delete_warm_pool           = false -> null
+      - health_check_grace_period        = 180 -> null
+      - health_check_type                = "ELB" -> null
+      - id                               = "cloud5-dev-asg" -> null
+      - ignore_failed_scaling_activities = false -> null
+      - load_balancers                   = [] -> null
+      - max_instance_lifetime            = 0 -> null
+      - max_size                         = 4 -> null
+      - metrics_granularity              = "1Minute" -> null
+      - min_size                         = 2 -> null
+      - name                             = "cloud5-dev-asg" -> null
+      - predicted_capacity               = 0 -> null
+      - protect_from_scale_in            = false -> null
+      - service_linked_role_arn          = "arn:aws:iam::316951987069:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling" -> null
+      - suspended_processes              = [] -> null
+      - target_group_arns                = [
+          - "arn:aws:elasticloadbalancing:us-east-1:316951987069:targetgroup/cloud5-dev-tg/4b2163580c1e1e22",
+        ] -> null
+      - termination_policies             = [] -> null
+      - vpc_zone_identifier              = [
+          - "subnet-0365ee08c58a284bd",
+          - "subnet-07ef5d8606534d881",
+        ] -> null
+      - wait_for_capacity_timeout        = "10m" -> null
+      - warm_pool_size                   = 0 -> null
+        # (5 unchanged attributes hidden)
+
+      - availability_zone_distribution {
+          - capacity_distribution_strategy = "balanced-best-effort" -> null
+        }
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "default" -> null
+        }
+
+      - instance_refresh {
+          - strategy = "Rolling" -> null
+          - triggers = [] -> null
+
+          - preferences {
+              - auto_rollback                = false -> null
+              - checkpoint_percentages       = [] -> null
+              - max_healthy_percentage       = 100 -> null
+              - min_healthy_percentage       = 50 -> null
+              - scale_in_protected_instances = "Ignore" -> null
+              - skip_matching                = false -> null
+              - standby_instances            = "Ignore" -> null
+                # (2 unchanged attributes hidden)
+            }
+        }
+
+      - launch_template {
+          - id      = "lt-0231b68a039652508" -> null
+          - name    = "cloud5-dev-lt-20261130224659567400000006" -> null
+          - version = "1" -> null
+        }
+
+      - tag {
+          - key                 = "Environment" -> null
+          - propagate_at_launch = false -> null
+          - value               = "dev" -> null
+        }
+      - tag {
+          - key                 = "ManagedBy" -> null
+          - propagate_at_launch = false -> null
+          - value               = "Terraform" -> null
+        }
+      - tag {
+          - key                 = "Name" -> null
+          - propagate_at_launch = false -> null
+          - value               = "cloud5-dev-asg" -> null
+        }
+      - tag {
+          - key                 = "Owner" -> null
+          - propagate_at_launch = false -> null
+          - value               = "malekelfahem" -> null
+        }
+      - tag {
+          - key                 = "Project" -> null
+          - propagate_at_launch = false -> null
+          - value               = "cloud5" -> null
+        }
+
+      - traffic_source {
+          - identifier = "arn:aws:elasticloadbalancing:us-east-1:316951987069:targetgroup/cloud5-dev-tg/4b2163580c1e1e22" -> null
+          - type       = "elbv2" -> null
+        }
+    }
+
+  # module.compute.aws_autoscaling_policy.cpu_target will be destroyed
+  - resource "aws_autoscaling_policy" "cpu_target" {
+      - arn                       = "arn:aws:autoscaling:us-east-1:316951987069:scalingPolicy:a4947d00-8f05-4db1-bfdb-7adae69c5451:autoScalingGroupName/cloud5-dev-asg:policyName/cloud5-dev-cpu-target" -> null
+      - autoscaling_group_name    = "cloud5-dev-asg" -> null
+      - cooldown                  = 0 -> null
+      - enabled                   = true -> null
+      - estimated_instance_warmup = 0 -> null
+      - id                        = "cloud5-dev-cpu-target" -> null
+      - min_adjustment_magnitude  = 0 -> null
+      - name                      = "cloud5-dev-cpu-target" -> null
+      - policy_type               = "TargetTrackingScaling" -> null
+      - scaling_adjustment        = 0 -> null
+        # (2 unchanged attributes hidden)
+
+      - target_tracking_configuration {
+          - disable_scale_in = false -> null
+          - target_value     = 50 -> null
+
+          - predefined_metric_specification {
+              - predefined_metric_type = "ASGAverageCPUUtilization" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # module.compute.aws_launch_template.app will be destroyed
+  - resource "aws_launch_template" "app" {
+      - arn                                  = "arn:aws:ec2:us-east-1:316951987069:launch-template/lt-0231b68a039652508" -> null
+      - default_version                      = 1 -> null
+      - description                          = "Web servers cloud5-dev (nginx)" -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - id                                   = "lt-0231b68a039652508" -> null
+      - image_id                             = "ami-000d209a4fc9822c4" -> null
+      - instance_type                        = "t3.micro" -> null
+      - latest_version                       = 1 -> null
+      - name                                 = "cloud5-dev-lt-20261130224659567400000006" -> null
+      - name_prefix                          = "cloud5-dev-lt-" -> null
+      - security_group_names                 = [] -> null
+      - tags                                 = {
+          - "Name" = "cloud5-dev-lt"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-lt"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+      - update_default_version               = true -> null
+      - user_data                            = "IyEvYmluL2Jhc2gKIyBBcHBsaWNhdGlvbiBkZSBkw6ltb25zdHJhdGlvbiA6IG5naW54ICsgcGFnZSBhZmZpY2hhbnQgbGUgbm9tIGQnaMO0dGUsIGwnSUQgZCdpbnN0YW5jZSBldCBsJ0FaLgojIE3DqXRhZG9ubsOpZXMgbHVlcyB2aWEgSU1EU3YyIChqZXRvbiBkZSBzZXNzaW9uIG9ibGlnYXRvaXJlKS4Kc2V0IC1ldXhvIHBpcGVmYWlsCgpkbmYgaW5zdGFsbCAteSBuZ2lueAoKSU1EUz1odHRwOi8vMTY5LjI1NC4xNjkuMjU0L2xhdGVzdApUT0tFTj0kKGN1cmwgLXNmIC1YIFBVVCAiJElNRFMvYXBpL3Rva2VuIiAtSCAiWC1hd3MtZWMyLW1ldGFkYXRhLXRva2VuLXR0bC1zZWNvbmRzOiAzMDAiKQptZCgpIHsgY3VybCAtc2YgLUggIlgtYXdzLWVjMi1tZXRhZGF0YS10b2tlbjogJFRPS0VOIiAiJElNRFMvbWV0YS1kYXRhLyQxIjsgfQoKSU5TVEFOQ0VfSUQ9JChtZCBpbnN0YW5jZS1pZCkKQVo9JChtZCBwbGFjZW1lbnQvYXZhaWxhYmlsaXR5LXpvbmUpCkxPQ0FMX0lQPSQobWQgbG9jYWwtaXB2NCkKSE9TVD0kKGhvc3RuYW1lKQoKY2F0ID4gL3Vzci9zaGFyZS9uZ2lueC9odG1sL2luZGV4Lmh0bWwgPDxIVE1MCjwhZG9jdHlwZSBodG1sPgo8aHRtbCBsYW5nPSJmciI+CjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+VGVycmFmb3JtIENsb3VkIFByb2plY3Q8L3RpdGxlPjwvaGVhZD4KPGJvZHkgc3R5bGU9ImZvbnQtZmFtaWx5OnNhbnMtc2VyaWY7bWF4LXdpZHRoOjQwcmVtO21hcmdpbjozcmVtIGF1dG8iPgo8aDE+VGVycmFmb3JtIENsb3VkIFByb2plY3Q8L2gxPgo8cD5Qcm9qZXQgOiA8Yj5jbG91ZDU8L2I+IOKAlCBFbnZpcm9ubmVtZW50IDogPGI+ZGV2PC9iPjwvcD4KPHA+SG9zdDogPGI+JEhPU1Q8L2I+PC9wPgo8cD5JbnN0YW5jZSBJRDogPGI+JElOU1RBTkNFX0lEPC9iPjwvcD4KPHA+QXZhaWxhYmlsaXR5IFpvbmU6IDxiPiRBWjwvYj48L3A+CjxwPklQIHByaXbDqWUgOiAkTE9DQUxfSVA8L3A+CjwvYm9keT4KPC9odG1sPgpIVE1MCgpzeXN0ZW1jdGwgZW5hYmxlIC0tbm93IG5naW54Cg==" -> null
+      - vpc_security_group_ids               = [
+          - "sg-008919406f66452c8",
+        ] -> null
+        # (5 unchanged attributes hidden)
+
+      - block_device_mappings {
+          - device_name  = "/dev/xvda" -> null
+            # (2 unchanged attributes hidden)
+
+          - ebs {
+              - delete_on_termination      = "true" -> null
+              - encrypted                  = "true" -> null
+              - iops                       = 0 -> null
+              - throughput                 = 0 -> null
+              - volume_initialization_rate = 0 -> null
+              - volume_size                = 8 -> null
+              - volume_type                = "gp3" -> null
+                # (2 unchanged attributes hidden)
+            }
+        }
+
+      - iam_instance_profile {
+          - name = "LabInstanceProfile" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_put_response_hop_limit = 1 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - monitoring {
+          - enabled = false -> null
+        }
+
+      - tag_specifications {
+          - resource_type = "instance" -> null
+          - tags          = {
+              - "Environment" = "dev"
+              - "ManagedBy"   = "Terraform"
+              - "Name"        = "cloud5-dev-app"
+              - "Owner"       = "malekelfahem"
+              - "Project"     = "cloud5"
+            } -> null
+        }
+      - tag_specifications {
+          - resource_type = "volume" -> null
+          - tags          = {
+              - "Environment" = "dev"
+              - "ManagedBy"   = "Terraform"
+              - "Name"        = "cloud5-dev-app-root"
+              - "Owner"       = "malekelfahem"
+              - "Project"     = "cloud5"
+            } -> null
+        }
+    }
+
+  # module.database.aws_db_instance.this will be destroyed
+  - resource "aws_db_instance" "this" {
+      - address                               = "cloud5-dev-db.cdpwlzqvophe.us-east-1.rds.amazonaws.com" -> null
+      - allocated_storage                     = 20 -> null
+      - apply_immediately                     = true -> null
+      - arn                                   = "arn:aws:rds:us-east-1:316951987069:db:cloud5-dev-db" -> null
+      - auto_minor_version_upgrade            = true -> null
+      - availability_zone                     = "us-east-1a" -> null
+      - backup_retention_period               = 1 -> null
+      - backup_target                         = "region" -> null
+      - backup_window                         = "03:42-04:12" -> null
+      - ca_cert_identifier                    = "rds-ca-rsa2048-g1" -> null
+      - copy_tags_to_snapshot                 = true -> null
+      - customer_owned_ip_enabled             = false -> null
+      - database_insights_mode                = "standard" -> null
+      - db_name                               = "appdb" -> null
+      - db_subnet_group_name                  = "cloud5-dev-db-subnets" -> null
+      - dedicated_log_volume                  = false -> null
+      - delete_automated_backups              = true -> null
+      - deletion_protection                   = false -> null
+      - domain_dns_ips                        = [] -> null
+      - enabled_cloudwatch_logs_exports       = [] -> null
+      - endpoint                              = "cloud5-dev-db.cdpwlzqvophe.us-east-1.rds.amazonaws.com:5432" -> null
+      - engine                                = "postgres" -> null
+      - engine_lifecycle_support              = "open-source-rds-extended-support" -> null
+      - engine_version                        = "16" -> null
+      - engine_version_actual                 = "16.13" -> null
+      - hosted_zone_id                        = "Z2R2ITUGPM61AM" -> null
+      - iam_database_authentication_enabled   = false -> null
+      - id                                    = "db-ZCNERGHNYUAOQE4ASENFPOQMVY" -> null
+      - identifier                            = "cloud5-dev-db" -> null
+      - instance_class                        = "db.t3.micro" -> null
+      - iops                                  = 3000 -> null
+      - kms_key_id                            = "arn:aws:kms:us-east-1:316951987069:key/0c2d765f-6f0b-49b8-a937-e66208a0675c" -> null
+      - latest_restorable_time                = "2026-12-01T09:34:46Z" -> null
+      - license_model                         = "postgresql-license" -> null
+      - listener_endpoint                     = [] -> null
+      - maintenance_window                    = "sat:06:40-sat:07:10" -> null
+      - manage_master_user_password           = true -> null
+      - master_user_secret                    = [
+          - {
+              - kms_key_id    = "arn:aws:kms:us-east-1:316951987069:key/4cfc295a-3cd2-458b-8015-810c85c41a2e"
+              - secret_arn    = "arn:aws:secretsmanager:us-east-1:316951987069:secret:rds!db-2a89291d-a873-4473-ba29-93b76c2f16ad-P7YBWI"
+              - secret_status = "active"
+            },
+        ] -> null
+      - max_allocated_storage                 = 0 -> null
+      - monitoring_interval                   = 0 -> null
+      - multi_az                              = false -> null
+      - network_type                          = "IPV4" -> null
+      - option_group_name                     = "default:postgres-16" -> null
+      - parameter_group_name                  = "cloud5-dev-pg16" -> null
+      - password_wo                           = (write-only attribute) -> null
+      - performance_insights_enabled          = false -> null
+      - performance_insights_retention_period = 0 -> null
+      - port                                  = 5432 -> null
+      - publicly_accessible                   = false -> null
+      - replicas                              = [] -> null
+      - resource_id                           = "db-ZCNERGHNYUAOQE4ASENFPOQMVY" -> null
+      - skip_final_snapshot                   = true -> null
+      - status                                = "available" -> null
+      - storage_encrypted                     = true -> null
+      - storage_throughput                    = 125 -> null
+      - storage_type                          = "gp3" -> null
+      - tags                                  = {
+          - "Name" = "cloud5-dev-db"
+        } -> null
+      - tags_all                              = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-db"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+      - username                              = "appadmin" -> null
+      - vpc_security_group_ids                = [
+          - "sg-07da6dee1aed321c0",
+        ] -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # module.database.aws_db_parameter_group.this will be destroyed
+  - resource "aws_db_parameter_group" "this" {
+      - arn          = "arn:aws:rds:us-east-1:316951987069:pg:cloud5-dev-pg16" -> null
+      - description  = "Parametres PostgreSQL cloud5-dev" -> null
+      - family       = "postgres16" -> null
+      - id           = "cloud5-dev-pg16" -> null
+      - name         = "cloud5-dev-pg16" -> null
+      - skip_destroy = false -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+        # (1 unchanged attribute hidden)
+
+      - parameter {
+          - apply_method = "immediate" -> null
+          - name         = "log_connections" -> null
+          - value        = "1" -> null
+        }
+      - parameter {
+          - apply_method = "pending-reboot" -> null
+          - name         = "rds.force_ssl" -> null
+          - value        = "1" -> null
+        }
+    }
+
+  # module.database.aws_db_subnet_group.this will be destroyed
+  - resource "aws_db_subnet_group" "this" {
+      - arn                     = "arn:aws:rds:us-east-1:316951987069:subgrp:cloud5-dev-db-subnets" -> null
+      - description             = "Sous-reseaux prives DB cloud5-dev" -> null
+      - id                      = "cloud5-dev-db-subnets" -> null
+      - name                    = "cloud5-dev-db-subnets" -> null
+      - subnet_ids              = [
+          - "subnet-058ddd3859e037015",
+          - "subnet-0d0d6a13d22761986",
+        ] -> null
+      - supported_network_types = [
+          - "IPV4",
+        ] -> null
+      - tags                    = {
+          - "Name" = "cloud5-dev-db-subnets"
+        } -> null
+      - tags_all                = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-db-subnets"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+      - vpc_id                  = "vpc-06c1a097ea634485a" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.load_balancer.aws_lb.this will be destroyed
+  - resource "aws_lb" "this" {
+      - arn                                                          = "arn:aws:elasticloadbalancing:us-east-1:316951987069:loadbalancer/app/cloud5-dev-alb/6f14599110b4268b" -> null
+      - arn_suffix                                                   = "app/cloud5-dev-alb/6f14599110b4268b" -> null
+      - client_keep_alive                                            = 3600 -> null
+      - desync_mitigation_mode                                       = "defensive" -> null
+      - dns_name                                                     = "cloud5-dev-alb-1956739886.us-east-1.elb.amazonaws.com" -> null
+      - drop_invalid_header_fields                                   = true -> null
+      - enable_cross_zone_load_balancing                             = true -> null
+      - enable_deletion_protection                                   = false -> null
+      - enable_http2                                                 = true -> null
+      - enable_tls_version_and_cipher_suite_headers                  = false -> null
+      - enable_waf_fail_open                                         = false -> null
+      - enable_xff_client_port                                       = false -> null
+      - enable_zonal_shift                                           = false -> null
+      - id                                                           = "arn:aws:elasticloadbalancing:us-east-1:316951987069:loadbalancer/app/cloud5-dev-alb/6f14599110b4268b" -> null
+      - idle_timeout                                                 = 60 -> null
+      - internal                                                     = false -> null
+      - ip_address_type                                              = "ipv4" -> null
+      - load_balancer_type                                           = "application" -> null
+      - name                                                         = "cloud5-dev-alb" -> null
+      - preserve_host_header                                         = false -> null
+      - security_groups                                              = [
+          - "sg-032ae66748708ecbe",
+        ] -> null
+      - subnets                                                      = [
+          - "subnet-06b06798b3f33e63d",
+          - "subnet-0f50723e101ea0109",
+        ] -> null
+      - tags                                                         = {
+          - "Name" = "cloud5-dev-alb"
+        } -> null
+      - tags_all                                                     = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-alb"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+      - vpc_id                                                       = "vpc-06c1a097ea634485a" -> null
+      - xff_header_processing_mode                                   = "append" -> null
+      - zone_id                                                      = "Z35SXDOTRQ7X7K" -> null
+        # (3 unchanged attributes hidden)
+
+      - access_logs {
+          - bucket  = "cloud5-dev-assets-316951987069" -> null
+          - enabled = true -> null
+          - prefix  = "logs/alb" -> null
+        }
+
+      - connection_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - subnet_mapping {
+          - subnet_id            = "subnet-06b06798b3f33e63d" -> null
+            # (4 unchanged attributes hidden)
+        }
+      - subnet_mapping {
+          - subnet_id            = "subnet-0f50723e101ea0109" -> null
+            # (4 unchanged attributes hidden)
+        }
+    }
+
+  # module.load_balancer.aws_lb_listener.http will be destroyed
+  - resource "aws_lb_listener" "http" {
+      - arn                                                                 = "arn:aws:elasticloadbalancing:us-east-1:316951987069:listener/app/cloud5-dev-alb/6f14599110b4268b/ca98fdbdd68fe347" -> null
+      - id                                                                  = "arn:aws:elasticloadbalancing:us-east-1:316951987069:listener/app/cloud5-dev-alb/6f14599110b4268b/ca98fdbdd68fe347" -> null
+      - load_balancer_arn                                                   = "arn:aws:elasticloadbalancing:us-east-1:316951987069:loadbalancer/app/cloud5-dev-alb/6f14599110b4268b" -> null
+      - port                                                                = 80 -> null
+      - protocol                                                            = "HTTP" -> null
+      - routing_http_response_server_enabled                                = true -> null
+      - tags                                                                = {} -> null
+      - tags_all                                                            = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+        # (11 unchanged attributes hidden)
+
+      - default_action {
+          - order            = 1 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:316951987069:targetgroup/cloud5-dev-tg/4b2163580c1e1e22" -> null
+          - type             = "forward" -> null
+        }
+    }
+
+  # module.load_balancer.aws_lb_target_group.app will be destroyed
+  - resource "aws_lb_target_group" "app" {
+      - arn                                = "arn:aws:elasticloadbalancing:us-east-1:316951987069:targetgroup/cloud5-dev-tg/4b2163580c1e1e22" -> null
+      - arn_suffix                         = "targetgroup/cloud5-dev-tg/4b2163580c1e1e22" -> null
+      - deregistration_delay               = "30" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:us-east-1:316951987069:targetgroup/cloud5-dev-tg/4b2163580c1e1e22" -> null
+      - ip_address_type                    = "ipv4" -> null
+      - lambda_multi_value_headers_enabled = false -> null
+      - load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:us-east-1:316951987069:loadbalancer/app/cloud5-dev-alb/6f14599110b4268b",
+        ] -> null
+      - load_balancing_algorithm_type      = "round_robin" -> null
+      - load_balancing_anomaly_mitigation  = "off" -> null
+      - load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> null
+      - name                               = "cloud5-dev-tg" -> null
+      - port                               = 80 -> null
+      - protocol                           = "HTTP" -> null
+      - protocol_version                   = "HTTP1" -> null
+      - proxy_protocol_v2                  = false -> null
+      - slow_start                         = 0 -> null
+      - tags                               = {
+          - "Name" = "cloud5-dev-tg"
+        } -> null
+      - tags_all                           = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-tg"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+      - target_type                        = "instance" -> null
+      - vpc_id                             = "vpc-06c1a097ea634485a" -> null
+        # (1 unchanged attribute hidden)
+
+      - health_check {
+          - enabled             = true -> null
+          - healthy_threshold   = 2 -> null
+          - interval            = 15 -> null
+          - matcher             = "200" -> null
+          - path                = "/" -> null
+          - port                = "traffic-port" -> null
+          - protocol            = "HTTP" -> null
+          - timeout             = 5 -> null
+          - unhealthy_threshold = 2 -> null
+        }
+
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - target_failover {}
+
+      - target_group_health {
+          - dns_failover {
+              - minimum_healthy_targets_count      = "1" -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+          - unhealthy_state_routing {
+              - minimum_healthy_targets_count      = 1 -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+        }
+
+      - target_health_state {}
+    }
+
+  # module.network.aws_eip.nat["us-east-1a"] will be destroyed
+  - resource "aws_eip" "nat" {
+      - allocation_id            = "eipalloc-0a35d30900b5d93d7" -> null
+      - arn                      = "arn:aws:ec2:us-east-1:316951987069:elastic-ip/eipalloc-0a35d30900b5d93d7" -> null
+      - association_id           = "eipassoc-0bd3193124bc875db" -> null
+      - domain                   = "vpc" -> null
+      - id                       = "eipalloc-0a35d30900b5d93d7" -> null
+      - network_border_group     = "us-east-1" -> null
+      - network_interface        = "eni-0ee7ba078a791962c" -> null
+      - private_dns              = "ip-10-20-1-192.ec2.internal" -> null
+      - private_ip               = "10.20.1.192" -> null
+      - public_dns               = "ec2-3-228-236-69.compute-1.amazonaws.com" -> null
+      - public_ip                = "3.228.236.69" -> null
+      - public_ipv4_pool         = "amazon" -> null
+      - tags                     = {
+          - "Name" = "cloud5-dev-nat-eip-a"
+        } -> null
+      - tags_all                 = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-nat-eip-a"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+      - vpc                      = true -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.network.aws_internet_gateway.this will be destroyed
+  - resource "aws_internet_gateway" "this" {
+      - arn      = "arn:aws:ec2:us-east-1:316951987069:internet-gateway/igw-070a769bb64cb75c8" -> null
+      - id       = "igw-070a769bb64cb75c8" -> null
+      - owner_id = "316951987069" -> null
+      - tags     = {
+          - "Name" = "cloud5-dev-igw"
+        } -> null
+      - tags_all = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-igw"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+      - vpc_id   = "vpc-06c1a097ea634485a" -> null
+    }
+
+  # module.network.aws_nat_gateway.this["us-east-1a"] will be destroyed
+  - resource "aws_nat_gateway" "this" {
+      - allocation_id                      = "eipalloc-0a35d30900b5d93d7" -> null
+      - association_id                     = "eipassoc-0bd3193124bc875db" -> null
+      - connectivity_type                  = "public" -> null
+      - id                                 = "nat-09d8bbffaac1a959b" -> null
+      - network_interface_id               = "eni-0ee7ba078a791962c" -> null
+      - private_ip                         = "10.20.1.192" -> null
+      - public_ip                          = "3.228.236.69" -> null
+      - secondary_allocation_ids           = [] -> null
+      - secondary_private_ip_address_count = 0 -> null
+      - secondary_private_ip_addresses     = [] -> null
+      - subnet_id                          = "subnet-0f50723e101ea0109" -> null
+      - tags                               = {
+          - "Name" = "cloud5-dev-nat-a"
+        } -> null
+      - tags_all                           = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-nat-a"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+    }
+
+  # module.network.aws_route.app_nat["us-east-1a"] will be destroyed
+  - resource "aws_route" "app_nat" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - id                          = "r-rtb-081c25957835e06ff1080289494" -> null
+      - nat_gateway_id              = "nat-09d8bbffaac1a959b" -> null
+      - origin                      = "CreateRoute" -> null
+      - route_table_id              = "rtb-081c25957835e06ff" -> null
+      - state                       = "active" -> null
+        # (13 unchanged attributes hidden)
+    }
+
+  # module.network.aws_route.app_nat["us-east-1b"] will be destroyed
+  - resource "aws_route" "app_nat" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - id                          = "r-rtb-09d7e8edfe25e2c961080289494" -> null
+      - nat_gateway_id              = "nat-09d8bbffaac1a959b" -> null
+      - origin                      = "CreateRoute" -> null
+      - route_table_id              = "rtb-09d7e8edfe25e2c96" -> null
+      - state                       = "active" -> null
+        # (13 unchanged attributes hidden)
+    }
+
+  # module.network.aws_route.public_internet will be destroyed
+  - resource "aws_route" "public_internet" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - gateway_id                  = "igw-070a769bb64cb75c8" -> null
+      - id                          = "r-rtb-0666d6667d72e26251080289494" -> null
+      - origin                      = "CreateRoute" -> null
+      - route_table_id              = "rtb-0666d6667d72e2625" -> null
+      - state                       = "active" -> null
+        # (13 unchanged attributes hidden)
+    }
+
+  # module.network.aws_route_table.app["us-east-1a"] will be destroyed
+  - resource "aws_route_table" "app" {
+      - arn              = "arn:aws:ec2:us-east-1:316951987069:route-table/rtb-081c25957835e06ff" -> null
+      - id               = "rtb-081c25957835e06ff" -> null
+      - owner_id         = "316951987069" -> null
+      - propagating_vgws = [] -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - nat_gateway_id             = "nat-09d8bbffaac1a959b"
+                # (11 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "cloud5-dev-app-rt-a"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-app-rt-a"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+      - vpc_id           = "vpc-06c1a097ea634485a" -> null
+    }
+
+  # module.network.aws_route_table.app["us-east-1b"] will be destroyed
+  - resource "aws_route_table" "app" {
+      - arn              = "arn:aws:ec2:us-east-1:316951987069:route-table/rtb-09d7e8edfe25e2c96" -> null
+      - id               = "rtb-09d7e8edfe25e2c96" -> null
+      - owner_id         = "316951987069" -> null
+      - propagating_vgws = [] -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - nat_gateway_id             = "nat-09d8bbffaac1a959b"
+                # (11 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "cloud5-dev-app-rt-b"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-app-rt-b"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+      - vpc_id           = "vpc-06c1a097ea634485a" -> null
+    }
+
+  # module.network.aws_route_table.db will be destroyed
+  - resource "aws_route_table" "db" {
+      - arn              = "arn:aws:ec2:us-east-1:316951987069:route-table/rtb-0e24313e5f1c0f74d" -> null
+      - id               = "rtb-0e24313e5f1c0f74d" -> null
+      - owner_id         = "316951987069" -> null
+      - propagating_vgws = [] -> null
+      - route            = [] -> null
+      - tags             = {
+          - "Name" = "cloud5-dev-db-rt"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-db-rt"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+      - vpc_id           = "vpc-06c1a097ea634485a" -> null
+    }
+
+  # module.network.aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:us-east-1:316951987069:route-table/rtb-0666d6667d72e2625" -> null
+      - id               = "rtb-0666d6667d72e2625" -> null
+      - owner_id         = "316951987069" -> null
+      - propagating_vgws = [] -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-070a769bb64cb75c8"
+                # (11 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "cloud5-dev-public-rt"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-public-rt"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+      - vpc_id           = "vpc-06c1a097ea634485a" -> null
+    }
+
+  # module.network.aws_route_table_association.app["us-east-1a"] will be destroyed
+  - resource "aws_route_table_association" "app" {
+      - id             = "rtbassoc-0e93c07de7656e719" -> null
+      - route_table_id = "rtb-081c25957835e06ff" -> null
+      - subnet_id      = "subnet-0365ee08c58a284bd" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.app["us-east-1b"] will be destroyed
+  - resource "aws_route_table_association" "app" {
+      - id             = "rtbassoc-03a9613be062fc026" -> null
+      - route_table_id = "rtb-09d7e8edfe25e2c96" -> null
+      - subnet_id      = "subnet-07ef5d8606534d881" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.db["us-east-1a"] will be destroyed
+  - resource "aws_route_table_association" "db" {
+      - id             = "rtbassoc-0acb348e8f770740e" -> null
+      - route_table_id = "rtb-0e24313e5f1c0f74d" -> null
+      - subnet_id      = "subnet-058ddd3859e037015" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.db["us-east-1b"] will be destroyed
+  - resource "aws_route_table_association" "db" {
+      - id             = "rtbassoc-00ab8571c14a44098" -> null
+      - route_table_id = "rtb-0e24313e5f1c0f74d" -> null
+      - subnet_id      = "subnet-0d0d6a13d22761986" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.public["us-east-1a"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0612268f6ba75363a" -> null
+      - route_table_id = "rtb-0666d6667d72e2625" -> null
+      - subnet_id      = "subnet-0f50723e101ea0109" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.public["us-east-1b"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-074f9c81bc683023c" -> null
+      - route_table_id = "rtb-0666d6667d72e2625" -> null
+      - subnet_id      = "subnet-06b06798b3f33e63d" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_subnet.app["us-east-1a"] will be destroyed
+  - resource "aws_subnet" "app" {
+      - arn                                            = "arn:aws:ec2:us-east-1:316951987069:subnet/subnet-0365ee08c58a284bd" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az4" -> null
+      - cidr_block                                     = "10.20.11.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0365ee08c58a284bd" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "316951987069" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "cloud5-dev-app-a"
+          - "Tier" = "private-app"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-app-a"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+          - "Tier"        = "private-app"
+        } -> null
+      - vpc_id                                         = "vpc-06c1a097ea634485a" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.app["us-east-1b"] will be destroyed
+  - resource "aws_subnet" "app" {
+      - arn                                            = "arn:aws:ec2:us-east-1:316951987069:subnet/subnet-07ef5d8606534d881" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az6" -> null
+      - cidr_block                                     = "10.20.12.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-07ef5d8606534d881" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "316951987069" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "cloud5-dev-app-b"
+          - "Tier" = "private-app"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-app-b"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+          - "Tier"        = "private-app"
+        } -> null
+      - vpc_id                                         = "vpc-06c1a097ea634485a" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.db["us-east-1a"] will be destroyed
+  - resource "aws_subnet" "db" {
+      - arn                                            = "arn:aws:ec2:us-east-1:316951987069:subnet/subnet-058ddd3859e037015" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az4" -> null
+      - cidr_block                                     = "10.20.21.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-058ddd3859e037015" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "316951987069" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "cloud5-dev-db-a"
+          - "Tier" = "private-db"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-db-a"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+          - "Tier"        = "private-db"
+        } -> null
+      - vpc_id                                         = "vpc-06c1a097ea634485a" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.db["us-east-1b"] will be destroyed
+  - resource "aws_subnet" "db" {
+      - arn                                            = "arn:aws:ec2:us-east-1:316951987069:subnet/subnet-0d0d6a13d22761986" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az6" -> null
+      - cidr_block                                     = "10.20.22.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0d0d6a13d22761986" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "316951987069" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "cloud5-dev-db-b"
+          - "Tier" = "private-db"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-db-b"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+          - "Tier"        = "private-db"
+        } -> null
+      - vpc_id                                         = "vpc-06c1a097ea634485a" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.public["us-east-1a"] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:316951987069:subnet/subnet-0f50723e101ea0109" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az4" -> null
+      - cidr_block                                     = "10.20.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0f50723e101ea0109" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "316951987069" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "cloud5-dev-public-a"
+          - "Tier" = "public"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-public-a"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+          - "Tier"        = "public"
+        } -> null
+      - vpc_id                                         = "vpc-06c1a097ea634485a" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.public["us-east-1b"] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:316951987069:subnet/subnet-06b06798b3f33e63d" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az6" -> null
+      - cidr_block                                     = "10.20.2.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-06b06798b3f33e63d" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "316951987069" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "cloud5-dev-public-b"
+          - "Tier" = "public"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-public-b"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+          - "Tier"        = "public"
+        } -> null
+      - vpc_id                                         = "vpc-06c1a097ea634485a" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.network.aws_vpc.this will be destroyed
+  - resource "aws_vpc" "this" {
+      - arn                                  = "arn:aws:ec2:us-east-1:316951987069:vpc/vpc-06c1a097ea634485a" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.20.0.0/16" -> null
+      - default_network_acl_id               = "acl-074c54eae5e46467f" -> null
+      - default_route_table_id               = "rtb-053f105a012457f7a" -> null
+      - default_security_group_id            = "sg-016211fdf8bc76c23" -> null
+      - dhcp_options_id                      = "dopt-0a0c511d221a4ffe3" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-06c1a097ea634485a" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-053f105a012457f7a" -> null
+      - owner_id                             = "316951987069" -> null
+      - tags                                 = {
+          - "Name" = "cloud5-dev-vpc"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-vpc"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.security.aws_security_group.alb will be destroyed
+  - resource "aws_security_group" "alb" {
+      - arn                    = "arn:aws:ec2:us-east-1:316951987069:security-group/sg-032ae66748708ecbe" -> null
+      - description            = "ALB: HTTP/HTTPS from Internet, egress to app instances only" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = []
+              - description      = "To app instances"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-008919406f66452c8",
+                ]
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - id                     = "sg-032ae66748708ecbe" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Web from 0.0.0.0/0 port 80"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "cloud5-dev-alb-sg" -> null
+      - owner_id               = "316951987069" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "cloud5-dev-alb-sg"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-alb-sg"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+      - vpc_id                 = "vpc-06c1a097ea634485a" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.security.aws_security_group.app will be destroyed
+  - resource "aws_security_group" "app" {
+      - arn                    = "arn:aws:ec2:us-east-1:316951987069:security-group/sg-008919406f66452c8" -> null
+      - description            = "App instances: web traffic from ALB SG only, no SSH" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Outbound HTTP (packages, SSM, S3) via NAT"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Outbound HTTPS (packages, SSM, S3) via NAT"
+              - from_port        = 443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 443
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "To database"
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-07da6dee1aed321c0",
+                ]
+              - self             = false
+              - to_port          = 5432
+            },
+        ] -> null
+      - id                     = "sg-008919406f66452c8" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "Web from ALB SG only"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-032ae66748708ecbe",
+                ]
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "cloud5-dev-app-sg" -> null
+      - owner_id               = "316951987069" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "cloud5-dev-app-sg"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-app-sg"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+      - vpc_id                 = "vpc-06c1a097ea634485a" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.security.aws_security_group.db will be destroyed
+  - resource "aws_security_group" "db" {
+      - arn                    = "arn:aws:ec2:us-east-1:316951987069:security-group/sg-07da6dee1aed321c0" -> null
+      - description            = "RDS: database port from app SG only" -> null
+      - egress                 = [] -> null
+      - id                     = "sg-07da6dee1aed321c0" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "Database from app SG only"
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-008919406f66452c8",
+                ]
+              - self             = false
+              - to_port          = 5432
+            },
+        ] -> null
+      - name                   = "cloud5-dev-db-sg" -> null
+      - owner_id               = "316951987069" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "cloud5-dev-db-sg"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "cloud5-dev-db-sg"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+      - vpc_id                 = "vpc-06c1a097ea634485a" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.alb_to_app will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "alb_to_app" {
+      - arn                          = "arn:aws:ec2:us-east-1:316951987069:security-group-rule/sgr-0e6e2051f767cb205" -> null
+      - description                  = "To app instances" -> null
+      - from_port                    = 80 -> null
+      - id                           = "sgr-0e6e2051f767cb205" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-008919406f66452c8" -> null
+      - security_group_id            = "sg-032ae66748708ecbe" -> null
+      - security_group_rule_id       = "sgr-0e6e2051f767cb205" -> null
+      - tags_all                     = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+      - to_port                      = 80 -> null
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.app_outbound["http"] will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "app_outbound" {
+      - arn                    = "arn:aws:ec2:us-east-1:316951987069:security-group-rule/sgr-0fc99a25d7da4c1b6" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Outbound HTTP (packages, SSM, S3) via NAT" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-0fc99a25d7da4c1b6" -> null
+      - ip_protocol            = "tcp" -> null
+      - security_group_id      = "sg-008919406f66452c8" -> null
+      - security_group_rule_id = "sgr-0fc99a25d7da4c1b6" -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.app_outbound["https"] will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "app_outbound" {
+      - arn                    = "arn:aws:ec2:us-east-1:316951987069:security-group-rule/sgr-0cc96aa078684585f" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Outbound HTTPS (packages, SSM, S3) via NAT" -> null
+      - from_port              = 443 -> null
+      - id                     = "sgr-0cc96aa078684585f" -> null
+      - ip_protocol            = "tcp" -> null
+      - security_group_id      = "sg-008919406f66452c8" -> null
+      - security_group_rule_id = "sgr-0cc96aa078684585f" -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+      - to_port                = 443 -> null
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.app_to_db will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "app_to_db" {
+      - arn                          = "arn:aws:ec2:us-east-1:316951987069:security-group-rule/sgr-099b31786419be0c7" -> null
+      - description                  = "To database" -> null
+      - from_port                    = 5432 -> null
+      - id                           = "sgr-099b31786419be0c7" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-07da6dee1aed321c0" -> null
+      - security_group_id            = "sg-008919406f66452c8" -> null
+      - security_group_rule_id       = "sgr-099b31786419be0c7" -> null
+      - tags_all                     = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+      - to_port                      = 5432 -> null
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.alb_web["http-0.0.0.0/0"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "alb_web" {
+      - arn                    = "arn:aws:ec2:us-east-1:316951987069:security-group-rule/sgr-00e2c92f09bde5f76" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Web from 0.0.0.0/0 port 80" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-00e2c92f09bde5f76" -> null
+      - ip_protocol            = "tcp" -> null
+      - security_group_id      = "sg-032ae66748708ecbe" -> null
+      - security_group_rule_id = "sgr-00e2c92f09bde5f76" -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.app_from_alb will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "app_from_alb" {
+      - arn                          = "arn:aws:ec2:us-east-1:316951987069:security-group-rule/sgr-077347a0572541826" -> null
+      - description                  = "Web from ALB SG only" -> null
+      - from_port                    = 80 -> null
+      - id                           = "sgr-077347a0572541826" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-032ae66748708ecbe" -> null
+      - security_group_id            = "sg-008919406f66452c8" -> null
+      - security_group_rule_id       = "sgr-077347a0572541826" -> null
+      - tags_all                     = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+      - to_port                      = 80 -> null
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.db_from_app will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
+      - arn                          = "arn:aws:ec2:us-east-1:316951987069:security-group-rule/sgr-0898144444464db40" -> null
+      - description                  = "Database from app SG only" -> null
+      - from_port                    = 5432 -> null
+      - id                           = "sgr-0898144444464db40" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-008919406f66452c8" -> null
+      - security_group_id            = "sg-07da6dee1aed321c0" -> null
+      - security_group_rule_id       = "sgr-0898144444464db40" -> null
+      - tags_all                     = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "malekelfahem"
+          - "Project"     = "cloud5"
+        } -> null
+      - to_port                      = 5432 -> null
+    }
+
+  # module.storage.aws_s3_bucket_lifecycle_configuration.this will be destroyed
+  - resource "aws_s3_bucket_lifecycle_configuration" "this" {
+      - bucket                                 = "cloud5-dev-assets-316951987069" -> null
+      - id                                     = "cloud5-dev-assets-316951987069" -> null
+      - transition_default_minimum_object_size = "all_storage_classes_128K" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - id     = "logs-retention" -> null
+          - status = "Enabled" -> null
+            # (1 unchanged attribute hidden)
+
+          - expiration {
+              - days                         = 90 -> null
+              - expired_object_delete_marker = false -> null
+            }
+
+          - filter {
+              - prefix = "logs/" -> null
+            }
+
+          - transition {
+              - days          = 30 -> null
+              - storage_class = "STANDARD_IA" -> null
+            }
+        }
+      - rule {
+          - id     = "noncurrent-versions-and-multipart" -> null
+          - status = "Enabled" -> null
+            # (1 unchanged attribute hidden)
+
+          - abort_incomplete_multipart_upload {
+              - days_after_initiation = 7 -> null
+            }
+
+          - filter {
+                # (1 unchanged attribute hidden)
+            }
+
+          - noncurrent_version_expiration {
+              - noncurrent_days = 30 -> null
+            }
+        }
+    }
+
+  # module.storage.aws_s3_bucket_ownership_controls.this will be destroyed
+  - resource "aws_s3_bucket_ownership_controls" "this" {
+      - bucket = "cloud5-dev-assets-316951987069" -> null
+      - id     = "cloud5-dev-assets-316951987069" -> null
+
+      - rule {
+          - object_ownership = "BucketOwnerEnforced" -> null
+        }
+    }
+
+  # module.storage.aws_s3_bucket_policy.this will be destroyed
+  - resource "aws_s3_bucket_policy" "this" {
+      - bucket = "cloud5-dev-assets-316951987069" -> null
+      - id     = "cloud5-dev-assets-316951987069" -> null
+      - policy = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "s3:*"
+                      - Condition = {
+                          - Bool = {
+                              - "aws:SecureTransport" = "false"
+                            }
+                        }
+                      - Effect    = "Deny"
+                      - Principal = "*"
+                      - Resource  = [
+                          - "arn:aws:s3:::cloud5-dev-assets-316951987069/*",
+                          - "arn:aws:s3:::cloud5-dev-assets-316951987069",
+                        ]
+                      - Sid       = "DenyInsecureTransport"
+                    },
+                  - {
+                      - Action    = "s3:PutObject"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - AWS = "arn:aws:iam::127311923021:root"
+                        }
+                      - Resource  = "arn:aws:s3:::cloud5-dev-assets-316951987069/logs/alb/AWSLogs/316951987069/*"
+                      - Sid       = "AllowAlbAccessLogs"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+    }
+
+  # module.storage.aws_s3_bucket_public_access_block.this will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "this" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "cloud5-dev-assets-316951987069" -> null
+      - id                      = "cloud5-dev-assets-316951987069" -> null
+      - ignore_public_acls      = true -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # module.storage.aws_s3_bucket_server_side_encryption_configuration.this will be destroyed
+  - resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
+      - bucket                = "cloud5-dev-assets-316951987069" -> null
+      - id                    = "cloud5-dev-assets-316951987069" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - bucket_key_enabled = false -> null
+
+          - apply_server_side_encryption_by_default {
+              - sse_algorithm     = "AES256" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # module.storage.aws_s3_bucket_versioning.this will be destroyed
+  - resource "aws_s3_bucket_versioning" "this" {
+      - bucket                = "cloud5-dev-assets-316951987069" -> null
+      - id                    = "cloud5-dev-assets-316951987069" -> null
+        # (1 unchanged attribute hidden)
+
+      - versioning_configuration {
+          - status     = "Enabled" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.storage.terraform_data.bucket[0] will be destroyed
+  - resource "terraform_data" "bucket" {
+      - id     = "f83abe1c-160d-f3a2-c943-d75eaf6e3faf" -> null
+      - input  = {
+          - force  = true
+          - name   = "cloud5-dev-assets-316951987069"
+          - region = "us-east-1"
+          - script = "../../modules/storage/scripts/s3-bucket.sh"
+        } -> null
+      - output = {
+          - force  = true
+          - name   = "cloud5-dev-assets-316951987069"
+          - region = "us-east-1"
+          - script = "../../modules/storage/scripts/s3-bucket.sh"
+        } -> null
+    }
+
+Plan: 0 to add, 0 to change, 49 to destroy.
+
+Changes to Outputs:
+  - alb_dns_name           = "cloud5-dev-alb-1956739886.us-east-1.elb.amazonaws.com" -> null
+  - alb_url                = "http://cloud5-dev-alb-1956739886.us-east-1.elb.amazonaws.com" -> null
+  - app_subnet_ids         = [
+      - "subnet-0365ee08c58a284bd",
+      - "subnet-07ef5d8606534d881",
+    ] -> null
+  - assets_bucket          = "cloud5-dev-assets-316951987069" -> null
+  - autoscaling_group_name = "cloud5-dev-asg" -> null
+  - availability_zones     = [
+      - "us-east-1a",
+      - "us-east-1b",
+    ] -> null
+  - db_endpoint            = "cloud5-dev-db.cdpwlzqvophe.us-east-1.rds.amazonaws.com:5432" -> null
+  - db_instance_identifier = "cloud5-dev-db" -> null
+  - db_master_secret_arn   = "arn:aws:secretsmanager:us-east-1:316951987069:secret:rds!db-2a89291d-a873-4473-ba29-93b76c2f16ad-P7YBWI" -> null
+  - db_subnet_ids          = [
+      - "subnet-058ddd3859e037015",
+      - "subnet-0d0d6a13d22761986",
+    ] -> null
+  - environment            = "dev" -> null
+  - nat_public_ips         = [
+      - "3.228.236.69",
+    ] -> null
+  - security_group_ids     = {
+      - alb = "sg-032ae66748708ecbe"
+      - app = "sg-008919406f66452c8"
+      - db  = "sg-07da6dee1aed321c0"
+    } -> null
+  - target_group_arn       = "arn:aws:elasticloadbalancing:us-east-1:316951987069:targetgroup/cloud5-dev-tg/4b2163580c1e1e22" -> null
+  - vpc_id                 = "vpc-06c1a097ea634485a" -> null
+module.network.aws_route_table_association.public["us-east-1a"]: Destroying... [id=rtbassoc-0612268f6ba75363a]
+module.network.aws_route_table_association.db["us-east-1a"]: Destroying... [id=rtbassoc-0acb348e8f770740e]
+module.security.aws_vpc_security_group_egress_rule.alb_to_app: Destroying... [id=sgr-0e6e2051f767cb205]
+module.network.aws_route_table_association.public["us-east-1b"]: Destroying... [id=rtbassoc-074f9c81bc683023c]
+module.security.aws_vpc_security_group_egress_rule.app_to_db: Destroying... [id=sgr-099b31786419be0c7]
+module.security.aws_vpc_security_group_ingress_rule.alb_web["http-0.0.0.0/0"]: Destroying... [id=sgr-00e2c92f09bde5f76]
+module.security.aws_vpc_security_group_egress_rule.app_outbound["http"]: Destroying... [id=sgr-0fc99a25d7da4c1b6]
+module.compute.aws_autoscaling_policy.cpu_target: Destroying... [id=cloud5-dev-cpu-target]
+module.database.aws_db_instance.this: Destroying... [id=db-ZCNERGHNYUAOQE4ASENFPOQMVY]
+module.storage.aws_s3_bucket_lifecycle_configuration.this: Destroying... [id=cloud5-dev-assets-316951987069]
+module.storage.aws_s3_bucket_lifecycle_configuration.this: Destruction complete after 0s
+module.storage.aws_s3_bucket_server_side_encryption_configuration.this: Destroying... [id=cloud5-dev-assets-316951987069]
+module.compute.aws_autoscaling_policy.cpu_target: Destruction complete after 0s
+module.security.aws_vpc_security_group_egress_rule.app_outbound["https"]: Destroying... [id=sgr-0cc96aa078684585f]
+module.security.aws_vpc_security_group_egress_rule.alb_to_app: Destruction complete after 0s
+module.security.aws_vpc_security_group_egress_rule.app_to_db: Destruction complete after 0s
+module.security.aws_vpc_security_group_ingress_rule.db_from_app: Destroying... [id=sgr-0898144444464db40]
+module.network.aws_route.app_nat["us-east-1a"]: Destroying... [id=r-rtb-081c25957835e06ff1080289494]
+module.security.aws_vpc_security_group_egress_rule.app_outbound["http"]: Destruction complete after 0s
+module.load_balancer.aws_lb_listener.http: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:316951987069:listener/app/cloud5-dev-alb/6f14599110b4268b/ca98fdbdd68fe347]
+module.security.aws_vpc_security_group_ingress_rule.alb_web["http-0.0.0.0/0"]: Destruction complete after 0s
+module.network.aws_route_table_association.app["us-east-1b"]: Destroying... [id=rtbassoc-03a9613be062fc026]
+module.network.aws_route_table_association.public["us-east-1a"]: Destruction complete after 1s
+module.network.aws_route_table_association.public["us-east-1b"]: Destruction complete after 1s
+module.network.aws_route_table_association.db["us-east-1a"]: Destruction complete after 1s
+module.security.aws_vpc_security_group_ingress_rule.app_from_alb: Destroying... [id=sgr-077347a0572541826]
+module.network.aws_route.app_nat["us-east-1b"]: Destroying... [id=r-rtb-09d7e8edfe25e2c961080289494]
+module.network.aws_route_table_association.app["us-east-1a"]: Destroying... [id=rtbassoc-0e93c07de7656e719]
+module.storage.aws_s3_bucket_server_side_encryption_configuration.this: Destruction complete after 1s
+module.network.aws_route.public_internet: Destroying... [id=r-rtb-0666d6667d72e26251080289494]
+module.security.aws_vpc_security_group_egress_rule.app_outbound["https"]: Destruction complete after 1s
+module.storage.aws_s3_bucket_ownership_controls.this: Destroying... [id=cloud5-dev-assets-316951987069]
+module.security.aws_vpc_security_group_ingress_rule.db_from_app: Destruction complete after 1s
+module.network.aws_route_table_association.db["us-east-1b"]: Destroying... [id=rtbassoc-00ab8571c14a44098]
+module.security.aws_vpc_security_group_ingress_rule.app_from_alb: Destruction complete after 0s
+module.storage.aws_s3_bucket_versioning.this: Destroying... [id=cloud5-dev-assets-316951987069]
+module.network.aws_route_table_association.app["us-east-1a"]: Destruction complete after 0s
+module.compute.aws_autoscaling_group.app: Destroying... [id=cloud5-dev-asg]
+module.load_balancer.aws_lb_listener.http: Destruction complete after 1s
+module.load_balancer.aws_lb.this: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:316951987069:loadbalancer/app/cloud5-dev-alb/6f14599110b4268b]
+module.network.aws_route_table_association.app["us-east-1b"]: Destruction complete after 1s
+module.network.aws_route.app_nat["us-east-1a"]: Destruction complete after 1s
+module.network.aws_route.app_nat["us-east-1b"]: Destruction complete after 0s
+module.network.aws_route_table.app["us-east-1b"]: Destroying... [id=rtb-09d7e8edfe25e2c96]
+module.network.aws_nat_gateway.this["us-east-1a"]: Destroying... [id=nat-09d8bbffaac1a959b]
+module.network.aws_route_table.app["us-east-1a"]: Destroying... [id=rtb-081c25957835e06ff]
+module.storage.aws_s3_bucket_versioning.this: Destruction complete after 0s
+module.storage.aws_s3_bucket_ownership_controls.this: Destruction complete after 0s
+module.network.aws_route_table_association.db["us-east-1b"]: Destruction complete after 0s
+module.network.aws_route_table.db: Destroying... [id=rtb-0e24313e5f1c0f74d]
+module.network.aws_route.public_internet: Destruction complete after 0s
+module.network.aws_route_table.public: Destroying... [id=rtb-0666d6667d72e2625]
+module.network.aws_route_table.app["us-east-1b"]: Destruction complete after 1s
+module.network.aws_route_table.app["us-east-1a"]: Destruction complete after 1s
+module.network.aws_route_table.db: Destruction complete after 1s
+module.network.aws_route_table.public: Destruction complete after 1s
+module.compute.aws_autoscaling_group.app: Destruction complete after 5s
+module.network.aws_subnet.app["us-east-1a"]: Destroying... [id=subnet-0365ee08c58a284bd]
+module.network.aws_subnet.app["us-east-1b"]: Destroying... [id=subnet-07ef5d8606534d881]
+module.load_balancer.aws_lb_target_group.app: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:316951987069:targetgroup/cloud5-dev-tg/4b2163580c1e1e22]
+module.compute.aws_launch_template.app: Destroying... [id=lt-0231b68a039652508]
+module.load_balancer.aws_lb_target_group.app: Destruction complete after 0s
+module.compute.aws_launch_template.app: Destruction complete after 1s
+module.security.aws_security_group.app: Destroying... [id=sg-008919406f66452c8]
+module.network.aws_subnet.app["us-east-1b"]: Destruction complete after 1s
+module.network.aws_subnet.app["us-east-1a"]: Destruction complete after 1s
+module.security.aws_security_group.app: Destruction complete after 1s
+module.database.aws_db_instance.this: Still destroying... [id=db-ZCNERGHNYUAOQE4ASENFPOQMVY, 00m10s elapsed]
+module.load_balancer.aws_lb.this: Destruction complete after 9s
+module.storage.aws_s3_bucket_policy.this: Destroying... [id=cloud5-dev-assets-316951987069]
+module.security.aws_security_group.alb: Destroying... [id=sg-032ae66748708ecbe]
+module.storage.aws_s3_bucket_policy.this: Destruction complete after 0s
+module.storage.aws_s3_bucket_public_access_block.this: Destroying... [id=cloud5-dev-assets-316951987069]
+module.storage.aws_s3_bucket_public_access_block.this: Destruction complete after 1s
+module.storage.terraform_data.bucket[0]: Destroying... [id=f83abe1c-160d-f3a2-c943-d75eaf6e3faf]
+module.storage.terraform_data.bucket[0]: Provisioning with 'local-exec'...
+module.storage.terraform_data.bucket[0] (local-exec): Executing: ["/bin/sh" "-c" "bash '../../modules/storage/scripts/s3-bucket.sh' delete 'cloud5-dev-assets-316951987069' 'us-east-1' 'true'"]
+module.security.aws_security_group.alb: Destruction complete after 1s
+module.network.aws_nat_gateway.this["us-east-1a"]: Still destroying... [id=nat-09d8bbffaac1a959b, 00m10s elapsed]
+module.storage.terraform_data.bucket[0] (local-exec): 61 version(s) supprimée(s).
+module.storage.terraform_data.bucket[0] (local-exec): Bucket cloud5-dev-assets-316951987069 supprimé.
+module.storage.terraform_data.bucket[0]: Destruction complete after 6s
+module.database.aws_db_instance.this: Still destroying... [id=db-ZCNERGHNYUAOQE4ASENFPOQMVY, 00m20s elapsed]
+module.network.aws_nat_gateway.this["us-east-1a"]: Still destroying... [id=nat-09d8bbffaac1a959b, 00m20s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-ZCNERGHNYUAOQE4ASENFPOQMVY, 00m30s elapsed]
+module.network.aws_nat_gateway.this["us-east-1a"]: Still destroying... [id=nat-09d8bbffaac1a959b, 00m30s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-ZCNERGHNYUAOQE4ASENFPOQMVY, 00m40s elapsed]
+module.network.aws_nat_gateway.this["us-east-1a"]: Still destroying... [id=nat-09d8bbffaac1a959b, 00m40s elapsed]
+module.network.aws_nat_gateway.this["us-east-1a"]: Destruction complete after 41s
+module.network.aws_eip.nat["us-east-1a"]: Destroying... [id=eipalloc-0a35d30900b5d93d7]
+module.network.aws_subnet.public["us-east-1b"]: Destroying... [id=subnet-06b06798b3f33e63d]
+module.network.aws_subnet.public["us-east-1a"]: Destroying... [id=subnet-0f50723e101ea0109]
+module.network.aws_subnet.public["us-east-1b"]: Destruction complete after 1s
+module.network.aws_subnet.public["us-east-1a"]: Destruction complete after 1s
+module.network.aws_eip.nat["us-east-1a"]: Destruction complete after 1s
+module.network.aws_internet_gateway.this: Destroying... [id=igw-070a769bb64cb75c8]
+module.network.aws_internet_gateway.this: Destruction complete after 1s
+module.database.aws_db_instance.this: Still destroying... [id=db-ZCNERGHNYUAOQE4ASENFPOQMVY, 00m50s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-ZCNERGHNYUAOQE4ASENFPOQMVY, 01m00s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-ZCNERGHNYUAOQE4ASENFPOQMVY, 01m10s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-ZCNERGHNYUAOQE4ASENFPOQMVY, 01m20s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-ZCNERGHNYUAOQE4ASENFPOQMVY, 01m30s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-ZCNERGHNYUAOQE4ASENFPOQMVY, 01m40s elapsed]
+module.database.aws_db_instance.this: Still destroying... [id=db-ZCNERGHNYUAOQE4ASENFPOQMVY, 01m50s elapsed]
+module.database.aws_db_instance.this: Destruction complete after 1m52s
+module.database.aws_db_subnet_group.this: Destroying... [id=cloud5-dev-db-subnets]
+module.database.aws_db_parameter_group.this: Destroying... [id=cloud5-dev-pg16]
+module.security.aws_security_group.db: Destroying... [id=sg-07da6dee1aed321c0]
+module.database.aws_db_parameter_group.this: Destruction complete after 0s
+module.database.aws_db_subnet_group.this: Destruction complete after 0s
+module.network.aws_subnet.db["us-east-1a"]: Destroying... [id=subnet-058ddd3859e037015]
+module.network.aws_subnet.db["us-east-1b"]: Destroying... [id=subnet-0d0d6a13d22761986]
+module.security.aws_security_group.db: Destruction complete after 1s
+module.network.aws_subnet.db["us-east-1b"]: Destruction complete after 1s
+module.network.aws_subnet.db["us-east-1a"]: Destruction complete after 1s
+module.network.aws_vpc.this: Destroying... [id=vpc-06c1a097ea634485a]
+module.network.aws_vpc.this: Destruction complete after 1s
+
+Destroy complete! Resources: 49 destroyed.
+# exit code: 0

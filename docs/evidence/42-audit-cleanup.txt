@@ -1,0 +1,20 @@
+$ scripts/audit-cleanup.sh
+# 2026-12-01 10:43:18 CET — msi-Thin-15-B13UDX
+Audit des ressources Project=cloud5 — région us-east-1 — 2026-12-01 10:43:18
+NAT Gateways (actives)                 OK (aucune)
+Elastic IPs                            OK (aucune)
+Load Balancers (cloud5-*)              OK (aucune)
+Instances EC2 (non terminées)         OK (aucune)
+Auto Scaling Groups                    OK (aucune)
+Instances RDS                          OK (aucune)
+Snapshots RDS manuels                  OK (aucune)
+Volumes EBS                            OK (aucune)
+VPC                                    OK (aucune)
+Secrets RDS (hors suppression)         OK (aucune)
+Buckets applicatifs (cloud5-*-assets-*) OK (aucune)
+
+Conservé volontairement (quasi gratuit) :
+  bucket d état : cloud5-tfstate-316951987069-us-east-1
+
+RÉSULTAT : aucune ressource facturable restante.
+# exit code: 0
